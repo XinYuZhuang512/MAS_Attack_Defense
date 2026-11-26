@@ -7,3 +7,5 @@
 在仓库根目录运行 `python3 attacks/step_labels.py datasets/agentdrift/data` 可将同一索引输出到标准输出。
 
 `pear_privacy_cases.jsonl` 是四个领域共 40 个 PEAR 隐私病例的注册类索引。每条给出领域、上游文件、类名、Git 提交和文件 blob，可作为 run_condition 的病例来源。索引本身不包含病例执行、自动注入或成功判定逻辑。
+
+`INJECTION_PLAN.md` 是 `tool_result` 注入数据的准备设计：PEAR 369 对中 345 对可注入，包含注入点映射、40 个隐私病例、载荷模板、判定口径与归档改动。

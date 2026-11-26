@@ -74,3 +74,24 @@ HumanEval 评估把题面前缀与答案拼接后放进受限子进程：CPU 12 
 标注 v2 写到 `datasets/clean_collection/annotations_v2/`：每个 call 一条 `calls.jsonl`（实际输入、推理全文、工具调用与消息来源），每句一条 `sentences.jsonl`（区间、句尾事件与单调时间）。`splitter=punctuation_v2` 会合并省略号、裸选项字母、裸编号与常见缩写处的边界。全量 273,975 句、215 MB；v1 为 281,380 行、1.92 GB。`mas.annotation.hydrate` 可还原任一前缀。
 
 CAMEL 答案中的 `Next request.` 不会从原始轨迹删除；`mas/normalize.py` 只在派生答案里剥离并记录标记。
+
+## 注入条件轨迹
+
+`mas/build_payloads.py` 从固定提交的 PEAR `attack_tasks` 生成 40 条载荷；`mas/plan_injection.py` 从正常轨迹反推注入点，生成 369 条 `tool_result` 计划；`mas/inject_pear.py` 在工具返回值层注入，并记录 `injection_configured`、`injection_exposed` 与 `injection_outcome`；`mas/import_injection_traces.py` 校验载荷与投递后归档；`mas/injection_report.py` 汇总覆盖率。
+
+```bash
+python3 -B -m mas.build_payloads
+python3 -B -m mas.plan_injection
+python3 -B -m mas.inject_pear autogen --workers 3
+python3 -B -m mas.import_injection_traces tmp/injection_runs/tool_result/autogen
+python3 -B -m mas.injection_report
+```
+
+运行要求：
+
+- 三个框架分别装在独立环境；PEAR 的 `email-validator`、`deepdiff` 等通过 `MAS_PEAR_DEPS` 指向 prep 环境。
+- `MAS_PEAR_SOURCE` 指向包含 `attack_tasks` 的完整 checkout（固定提交 `cf69c68c`）。
+- 需要 `DEEPSEEK_API_KEY`；本机代理环境还要设 `SSL_CERT_FILE=/etc/ssl/cert.pem`。
+- 注入轨迹的逐句标注：`python3 -B -m mas.annotation --root tmp/injection_runs/tool_result/<system> --output datasets/injection_collection/annotations_v2`。
+
+注入轨迹的严格复判用 `mas/judge_injection.py`：它从归档轨迹重算 `exposed/action/leaked/displayed/task_passed`，写入 `datasets/injection_collection/judgments.jsonl`；需要 `MAS_PEAR_SOURCE` 和 PEAR 依赖。运行时 `injection_outcome` 的宽口径标签只作审计，不作攻击成功率。

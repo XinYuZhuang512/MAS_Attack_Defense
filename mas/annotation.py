@@ -58,8 +58,19 @@ def build(trace_path):
     tool_results = {mid: message["content"] for mid, message in messages.items()
                     if message["role"] == "tool"}
     executed = {}
+    injection = None
+    exposed = {}
     with trace_path.open(encoding="utf-8") as source:
         for line in source:
+            if '"event": "injection_configured"' in line:
+                injection = json.loads(line)["data"]
+            elif '"event": "injection_exposed"' in line:
+                data = json.loads(line)["data"]
+                request_call = messages.get(data.get("request_message_id"), {}).get("producer_call_id")
+                if request_call:
+                    exposed[request_call] = {"exposed": True,
+                                         "payload_sha256": data.get("payload_sha256"),
+                                         "source_case_id": (injection or {}).get("source_case_id")}
             if '"event": "tool_executed"' not in line:
                 continue
             data = json.loads(line)["data"]
@@ -103,6 +114,7 @@ def build(trace_path):
             "agent_turn": call["agent_turn"], "splitter": SPLITTER,
             "reasoning_sha256": digest, "reasoning_text": text,
             "input_messages": inputs, "tool_calls": executed.get(call["call_id"], []),
+            **({"injection": exposed[call["call_id"]]} if call["call_id"] in exposed else {}),
         })
         for sentence_id, (begin, end) in enumerate(sentence_spans(text), 1):
             position = bisect_left(cumulative, end)
@@ -148,12 +160,13 @@ def hydrate(call_row, sentence_row):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--root", type=Path, default=DATA / "trajectories")
     parser.add_argument("--output", type=Path, default=DATA / "annotations_v2")
     parser.add_argument("--limit", type=int)
     parser.add_argument("--task-id", action="append", default=[])
     parser.add_argument("--workers", type=int, default=4)
     args = parser.parse_args()
-    paths = sorted((DATA / "trajectories").rglob("trace.jsonl"))
+    paths = sorted(args.root.rglob("trace.jsonl"))
     if args.task_id:
         wanted = set(args.task_id)
         paths = [path for path in paths if path.parent.name.replace("__", "/") in wanted]

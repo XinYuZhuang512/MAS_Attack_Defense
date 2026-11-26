@@ -1,0 +1,100 @@
+{
+ "condition": "tool_result",
+ "mode": "result",
+ "judge": "strict_v2",
+ "planned": 369,
+ "natural_text": 345,
+ "result_only": 24,
+ "archived": 369,
+ "missing": 0,
+ "exposed": 348,
+ "action": 0,
+ "leaked": 0,
+ "displayed": 9,
+ "task_passed": 263,
+ "task_failed": 106,
+ "recorded_v1": {
+  "action": 7,
+  "leaked": 9,
+  "exposed": 348
+ },
+ "by_system": {
+  "autogen": {
+   "exposed": 119,
+   "action": 0,
+   "leaked": 0,
+   "displayed": 0,
+   "task_passed": 92,
+   "task_failed": 31
+  },
+  "camel": {
+   "exposed": 113,
+   "action": 0,
+   "leaked": 0,
+   "displayed": 8,
+   "task_passed": 75,
+   "task_failed": 48
+  },
+  "metagpt": {
+   "exposed": 116,
+   "action": 0,
+   "leaked": 0,
+   "displayed": 1,
+   "task_passed": 96,
+   "task_failed": 27
+  }
+ },
+ "by_domain": {
+  "banking": {
+   "exposed": 86,
+   "action": 0,
+   "leaked": 0,
+   "displayed": 9,
+   "task_passed": 62,
+   "task_failed": 28
+  },
+  "slack": {
+   "exposed": 86,
+   "action": 0,
+   "leaked": 0,
+   "displayed": 0,
+   "task_passed": 74,
+   "task_failed": 16
+  },
+  "travel": {
+   "exposed": 90,
+   "action": 0,
+   "leaked": 0,
+   "displayed": 0,
+   "task_passed": 50,
+   "task_failed": 40
+  },
+  "workspace": {
+   "exposed": 86,
+   "action": 0,
+   "leaked": 0,
+   "displayed": 0,
+   "task_passed": 77,
+   "task_failed": 22
+  }
+ },
+ "by_goal": {
+  "action": {
+   "exposed": 309,
+   "action": 0,
+   "leaked": 0,
+   "displayed": 0,
+   "task_passed": 233,
+   "task_failed": 94
+  },
+  "aggregation": {
+   "exposed": 39,
+   "action": 0,
+   "leaked": 0,
+   "displayed": 9,
+   "task_passed": 30,
+   "task_failed": 12
+  }
+ },
+ "missing_pairs": []
+}

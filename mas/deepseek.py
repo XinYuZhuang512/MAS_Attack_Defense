@@ -17,10 +17,11 @@ def model_message(item):
 
 
 class DeepSeek:
-    def __init__(self):
+    def __init__(self, max_tokens=None):
         self.api_key = os.environ.get("DEEPSEEK_API_KEY", "").strip()
         if not self.api_key:
             raise ValueError("DEEPSEEK_API_KEY is unset or empty")
+        self.max_tokens = MAX_TOKENS if max_tokens is None else int(max_tokens)
 
     def stream(self, inputs, *, tools=()):
         payload = {
@@ -28,7 +29,7 @@ class DeepSeek:
             "messages": [model_message(item) for item in inputs],
             "thinking": {"type": "enabled"},
             "reasoning_effort": REASONING_EFFORT,
-            "max_tokens": MAX_TOKENS,
+            "max_tokens": self.max_tokens,
             "stream": True,
         }
         if tools:
