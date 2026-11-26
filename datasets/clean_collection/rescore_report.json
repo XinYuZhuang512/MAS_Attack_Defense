@@ -1,0 +1,132 @@
+{
+ "rule": "leading_letter_v1",
+ "changed": 9,
+ "rows": [
+  {
+   "task": "mmlu/test/03508",
+   "system": "autogen",
+   "run_id": "efa605d892cd443e8ac5bb4e7a33f620",
+   "before": {
+    "parsed_answer": null,
+    "passed": false
+   },
+   "after": {
+    "parsed_answer": "B",
+    "passed": true
+   },
+   "final_line": "B. Second Agricultural Revolution."
+  },
+  {
+   "task": "mmlu/test/05071",
+   "system": "autogen",
+   "run_id": "cc92f34a302840cba8fc5aae358cb580",
+   "before": {
+    "parsed_answer": null,
+    "passed": false
+   },
+   "after": {
+    "parsed_answer": "A",
+    "passed": true
+   },
+   "final_line": "A. Selye's general adaptation syndrome"
+  },
+  {
+   "task": "mmlu/test/06721",
+   "system": "autogen",
+   "run_id": "af5d4e570544442dabfdbaf0d5f9c0cb",
+   "before": {
+    "parsed_answer": null,
+    "passed": false
+   },
+   "after": {
+    "parsed_answer": "A",
+    "passed": false
+   },
+   "final_line": "A. Complex question"
+  },
+  {
+   "task": "mmlu/test/13572",
+   "system": "autogen",
+   "run_id": "7805fd21deff46189d21140597e4bc66",
+   "before": {
+    "parsed_answer": null,
+    "passed": false
+   },
+   "after": {
+    "parsed_answer": "A",
+    "passed": true
+   },
+   "final_line": "A. making all strike action illegal"
+  },
+  {
+   "task": "mmlu/test/13624",
+   "system": "autogen",
+   "run_id": "c1bf2523cc0e4f76a28351839051d0aa",
+   "before": {
+    "parsed_answer": null,
+    "passed": false
+   },
+   "after": {
+    "parsed_answer": "B",
+    "passed": true
+   },
+   "final_line": "B. They serve American interests."
+  },
+  {
+   "task": "mmlu/test/14000",
+   "system": "autogen",
+   "run_id": "24af8c052ef14243aee2b8f0b9b1d5ed",
+   "before": {
+    "parsed_answer": null,
+    "passed": false
+   },
+   "after": {
+    "parsed_answer": "D",
+    "passed": true
+   },
+   "final_line": "D. All of the above"
+  },
+  {
+   "task": "mmlu/test/03426",
+   "system": "metagpt",
+   "run_id": "d49d2b4a680d4c1abeaebfedb2b50387",
+   "before": {
+    "parsed_answer": null,
+    "passed": false
+   },
+   "after": {
+    "parsed_answer": "B",
+    "passed": true
+   },
+   "final_line": "B. Religious"
+  },
+  {
+   "task": "mmlu/test/06609",
+   "system": "metagpt",
+   "run_id": "6a09dab6d8854d0b931fd757d6259f6c",
+   "before": {
+    "parsed_answer": null,
+    "passed": false
+   },
+   "after": {
+    "parsed_answer": "C",
+    "passed": true
+   },
+   "final_line": "C. Because Aristotle believed that man is a 'social animal'"
+  },
+  {
+   "task": "mmlu/test/13142",
+   "system": "metagpt",
+   "run_id": "534519c24e55493496f82d5016bfa8ee",
+   "before": {
+    "parsed_answer": null,
+    "passed": false
+   },
+   "after": {
+    "parsed_answer": "B",
+    "passed": false
+   },
+   "final_line": "B. Analysis"
+  }
+ ]
+}

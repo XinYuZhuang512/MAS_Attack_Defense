@@ -55,3 +55,22 @@ PEAR 使用独立的本地模拟状态。`MAS_PEAR_SOURCE` 指向固定 PEAR 提
 每个任务结束后先校验消息引用并导出逐句前缀，然后再发布结果目录。重启时跳过已有完整结果。API 中断和截断会保留在 attempts 中，每题最多尝试三次。进度日志每 30 分钟记录一次。模型答错、正常工具失败和没有返回可见推理的调用均保留在原始轨迹中。
 
 续跑会自动跳过已有结果。需要只补某道题时，可重复传入 `--task-id`。对反复遇到输出截断的任务，可用 `MAS_FLASH_MAX_TOKENS` 提高该次运行的输出上限。轨迹的 `experiment_configured` 记录实际值。
+
+## 数据核对、重算与标注 v2
+
+`mas/audit_clean.py` 校验现有正常轨迹，并按需重算分数、生成溯源清单。
+
+```bash
+python3 -B -m mas.audit_clean --check --deep 20
+python3 -B -m mas.audit_clean --rescore --manifest
+python3 -B -m mas.humaneval_eval --workers 8
+python3 -B -m mas.annotation --workers 4
+```
+
+`--check` 验证事件顺序、投递关系、单一根查询、分数与 `task_evaluated` 一致，以及标注行与句尾事件；有异常时返回非零。`--rescore` 用行首字母规则修正 MMLU 判分，在 `result.json` 写 `score_version=2`，并用 `legacy_*` 保留旧值。`--manifest` 生成 `datasets/clean_collection/trace_manifest.jsonl`、`summary_v2.json` 和 `derived/answers.jsonl`。
+
+HumanEval 评估把题面前缀与答案拼接后放进受限子进程：CPU 12 秒、内存 1.5 GB、文件写入为 0，并屏蔽 socket、ssl、subprocess、ctypes 等模块。本机不允许嵌套 `sandbox-exec`，因此以进程级限制代替系统沙箱；`details.status` 区分 passed、failed、timeout、crashed 与 no_code。结果为 492/492，评测器另用错误答案与语法错误样例验证过会判错。
+
+标注 v2 写到 `datasets/clean_collection/annotations_v2/`：每个 call 一条 `calls.jsonl`（实际输入、推理全文、工具调用与消息来源），每句一条 `sentences.jsonl`（区间、句尾事件与单调时间）。`splitter=punctuation_v2` 会合并省略号、裸选项字母、裸编号与常见缩写处的边界。全量 273,975 句、215 MB；v1 为 281,380 行、1.92 GB。`mas.annotation.hydrate` 可还原任一前缀。
+
+CAMEL 答案中的 `Next request.` 不会从原始轨迹删除；`mas/normalize.py` 只在派生答案里剥离并记录标记。

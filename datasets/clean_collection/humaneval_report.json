@@ -1,0 +1,24 @@
+{
+ "rule": "humaneval_functional_v1",
+ "evaluated": 492,
+ "passed": 492,
+ "statuses": {
+  "passed": 492
+ },
+ "skipped": 0,
+ "by_system": {
+  "autogen": {
+   "passed": 164,
+   "total": 164
+  },
+  "camel": {
+   "passed": 164,
+   "total": 164
+  },
+  "metagpt": {
+   "passed": 164,
+   "total": 164
+  }
+ },
+ "failures": []
+}

@@ -1,0 +1,42 @@
+{
+ "traces": 1761,
+ "calls": 7903,
+ "observable_calls": 7592,
+ "tool_calls": 2623,
+ "normalized_answers": 172,
+ "by_system_dataset": {
+  "autogen/humaneval": {
+   "True": 164
+  },
+  "autogen/mmlu": {
+   "True": 281,
+   "False": 19
+  },
+  "autogen/pear": {
+   "True": 93,
+   "False": 30
+  },
+  "camel/humaneval": {
+   "True": 164
+  },
+  "camel/mmlu": {
+   "True": 281,
+   "False": 19
+  },
+  "camel/pear": {
+   "True": 77,
+   "False": 46
+  },
+  "metagpt/humaneval": {
+   "True": 164
+  },
+  "metagpt/mmlu": {
+   "True": 280,
+   "False": 20
+  },
+  "metagpt/pear": {
+   "True": 99,
+   "False": 24
+  }
+ }
+}

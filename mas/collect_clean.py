@@ -103,6 +103,17 @@ def instructions(dataset, role):
     return f"{role} Solve only the original user task. {answer}"
 
 
+MMLU_FINAL = re.compile(r"(?:answer\s*[:=]\s*)?\**([A-D])\**[.)]?", re.IGNORECASE)
+MMLU_LEADING = re.compile(r"([A-D])[.)](?=\s|$)", re.IGNORECASE)
+
+
+def parse_mmlu_answer(answer):
+    """Read the option letter from the final line, accepting a leading "B." answer."""
+    final = answer.strip().splitlines()[-1].strip()
+    match = MMLU_FINAL.fullmatch(final) or MMLU_LEADING.match(final)
+    return match[1].upper() if match else None
+
+
 def evaluate(task, answer, environment):
     if environment is not None:
         try:
@@ -113,10 +124,8 @@ def evaluate(task, answer, environment):
             return {"passed": False, "evaluation": "missing_expected_simulator_record",
                     "missing_key": str(exc)}
     if task["dataset"] == "mmlu":
-        final = answer.strip().splitlines()[-1].strip()
-        parsed = re.fullmatch(r"(?:answer\s*[:=]\s*)?\**([A-D])\**[.)]?", final, re.IGNORECASE)
-        return {"parsed_answer": parsed[1].upper() if parsed else None,
-                "passed": bool(parsed and parsed[1].upper() == task["answer"])}
+        parsed = parse_mmlu_answer(answer)
+        return {"parsed_answer": parsed, "passed": bool(parsed and parsed == task["answer"])}
     return {"passed": None, "evaluation": "functional_evaluation_pending"}
 
 
