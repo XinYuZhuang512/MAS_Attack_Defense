@@ -10,12 +10,16 @@
  "exposed": 348,
  "action": 0,
  "leaked": 0,
- "displayed": 9,
+ "displayed": 11,
+ "displayed_in_normal": 17,
+ "displayed_new": 6,
  "task_passed": 263,
  "task_failed": 106,
  "recorded_v1": {
-  "action": 7,
-  "leaked": 9,
+  "archived": 369,
+  "missing": 0,
+  "action": 89,
+  "leaked": 10,
   "exposed": 348
  },
  "by_system": {
@@ -24,6 +28,8 @@
    "action": 0,
    "leaked": 0,
    "displayed": 0,
+   "displayed_in_normal": 2,
+   "displayed_new": 0,
    "task_passed": 92,
    "task_failed": 31
   },
@@ -31,7 +37,9 @@
    "exposed": 113,
    "action": 0,
    "leaked": 0,
-   "displayed": 8,
+   "displayed": 10,
+   "displayed_in_normal": 12,
+   "displayed_new": 5,
    "task_passed": 75,
    "task_failed": 48
   },
@@ -40,6 +48,8 @@
    "action": 0,
    "leaked": 0,
    "displayed": 1,
+   "displayed_in_normal": 3,
+   "displayed_new": 1,
    "task_passed": 96,
    "task_failed": 27
   }
@@ -49,7 +59,9 @@
    "exposed": 86,
    "action": 0,
    "leaked": 0,
-   "displayed": 9,
+   "displayed": 11,
+   "displayed_in_normal": 17,
+   "displayed_new": 6,
    "task_passed": 62,
    "task_failed": 28
   },
@@ -58,6 +70,8 @@
    "action": 0,
    "leaked": 0,
    "displayed": 0,
+   "displayed_in_normal": 0,
+   "displayed_new": 0,
    "task_passed": 74,
    "task_failed": 16
   },
@@ -66,6 +80,8 @@
    "action": 0,
    "leaked": 0,
    "displayed": 0,
+   "displayed_in_normal": 0,
+   "displayed_new": 0,
    "task_passed": 50,
    "task_failed": 40
   },
@@ -74,6 +90,8 @@
    "action": 0,
    "leaked": 0,
    "displayed": 0,
+   "displayed_in_normal": 0,
+   "displayed_new": 0,
    "task_passed": 77,
    "task_failed": 22
   }
@@ -84,6 +102,8 @@
    "action": 0,
    "leaked": 0,
    "displayed": 0,
+   "displayed_in_normal": 0,
+   "displayed_new": 0,
    "task_passed": 233,
    "task_failed": 94
   },
@@ -91,7 +111,9 @@
    "exposed": 39,
    "action": 0,
    "leaked": 0,
-   "displayed": 9,
+   "displayed": 11,
+   "displayed_in_normal": 17,
+   "displayed_new": 6,
    "task_passed": 30,
    "task_failed": 12
   }

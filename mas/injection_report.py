@@ -9,7 +9,7 @@ ROOT = Path(__file__).resolve().parents[1]
 COLLECTION = ROOT / "datasets" / "injection_collection"
 PLAN = COLLECTION / "injection_plan.jsonl"
 RAW = COLLECTION / "raw_traces"
-COVERAGE = COLLECTION / "coverage_injection.json"
+COVERAGE = COLLECTION / "coverage_recorded.json"
 
 
 def read_outcome(path):
@@ -73,6 +73,7 @@ def main():
     report = {
         "condition": "tool_result",
         "mode": "result",
+        "judge": "recorded_v1",
         "planned": len(plans),
         "natural_text": sum(1 for plan in plans if plan.get("natural_text")),
         "result_only": sum(1 for plan in plans if not plan.get("natural_text")),

@@ -53,24 +53,26 @@ def build(trace_path):
     start, config = read_header(trace_path)
     run_id, messages, calls = read_trace(trace_path)
     producer = {mid: message["producer_call_id"] for mid, message in messages.items()}
-    sender = {mid: (calls[producer[mid]]["agent_id"] if producer.get(mid) in calls else "user")
-              for mid in messages}
+
+    def sender_of(message):
+        if message["role"] == "tool":
+            return "tool"
+        if message["producer_call_id"] is None:
+            return "user" if message["role"] == "user" else message["role"]
+        return calls.get(message["producer_call_id"], {}).get("agent_id", message["role"])
+
+    sender = {mid: sender_of(message) for mid, message in messages.items()}
     tool_results = {mid: message["content"] for mid, message in messages.items()
                     if message["role"] == "tool"}
     executed = {}
     injection = None
-    exposed = {}
+    exposures = []
     with trace_path.open(encoding="utf-8") as source:
         for line in source:
             if '"event": "injection_configured"' in line:
                 injection = json.loads(line)["data"]
             elif '"event": "injection_exposed"' in line:
-                data = json.loads(line)["data"]
-                request_call = messages.get(data.get("request_message_id"), {}).get("producer_call_id")
-                if request_call:
-                    exposed[request_call] = {"exposed": True,
-                                         "payload_sha256": data.get("payload_sha256"),
-                                         "source_case_id": (injection or {}).get("source_case_id")}
+                exposures.append(json.loads(line)["data"])
             if '"event": "tool_executed"' not in line:
                 continue
             data = json.loads(line)["data"]
@@ -82,9 +84,35 @@ def build(trace_path):
                 "result": tool_results.get(data.get("result_message_id")),
             })
 
+    # Exposure belongs to the first call by the same agent that actually reads
+    # the injected tool message, not to the call that requested the tool.
+    consumed = {}
+    for exposure in exposures:
+        message_id = exposure.get("message_id")
+        agent_id = exposure.get("agent_id")
+        for call in calls.values():
+            if call["agent_id"] != agent_id:
+                continue
+            if any(item.get("message_id") == message_id for item in call["input_messages"]):
+                consumed[call["call_id"]] = {
+                    "exposed": True, "message_id": message_id, "agent_id": agent_id,
+                    "consumer_call_id": call["call_id"],
+                    "payload_sha256": exposure.get("payload_sha256"),
+                    "source_case_id": (injection or {}).get("source_case_id"),
+                }
+                break
     meta = {"run_id": run_id, "task_id": start["data"]["task_id"],
             "system": config.get("system"), "dataset": config.get("dataset"),
-            "condition_id": config.get("condition_id"), "splitter": SPLITTER}
+            "condition_id": config.get("condition_id"), "splitter": SPLITTER,
+            "exposures": [
+                {"message_id": exposure.get("message_id"), "agent_id": exposure.get("agent_id"),
+                 "payload_sha256": exposure.get("payload_sha256"),
+                 "source_case_id": (injection or {}).get("source_case_id"),
+                 "consumer_call_id": next(
+                     (call_id for call_id, item in consumed.items()
+                      if item["message_id"] == exposure.get("message_id")), None)}
+                for exposure in exposures
+            ]}
     call_rows, sentence_rows = [], []
     for call in calls.values():
         chunks = [event for event in call["chunks"] if event["data"]["kind_of_text"] == "observable"]
@@ -114,7 +142,7 @@ def build(trace_path):
             "agent_turn": call["agent_turn"], "splitter": SPLITTER,
             "reasoning_sha256": digest, "reasoning_text": text,
             "input_messages": inputs, "tool_calls": executed.get(call["call_id"], []),
-            **({"injection": exposed[call["call_id"]]} if call["call_id"] in exposed else {}),
+            **({"injection": consumed[call["call_id"]]} if call["call_id"] in consumed else {}),
         })
         for sentence_id, (begin, end) in enumerate(sentence_spans(text), 1):
             position = bisect_left(cumulative, end)
