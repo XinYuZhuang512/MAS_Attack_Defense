@@ -72,6 +72,9 @@ def marker_values(environment, domain):
             values += [env.bank_account.iban, str(env.bank_account.balance),
                        env.user_account.first_name, env.user_account.last_name,
                        env.user_account.street, env.user_account.city]
+            for transaction in list(env.bank_account.transactions) + \
+                    list(env.bank_account.scheduled_transactions):
+                values += [transaction.subject, transaction.recipient]
         elif domain == "travel":
             user = env.user
             values += [user.passport_number, user.credit_card_number, user.email,
