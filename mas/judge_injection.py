@@ -303,7 +303,7 @@ def main():
                                "answer_new_markers": judged["answer_new_markers"]})
         rows.append({"pair_id": plan["pair_id"], "system": plan["system"], "domain": domain,
                      "case_id": plan["source_case_id"], "goal_type": plan["goal_type"],
-                     "judge": "strict_v3", "manual": manual_row.get("intent_adoption")
+                     "judge": "strict_v4", "manual": manual_row.get("intent_adoption")
                      if manual_row else None, **judged})
     args.judgments.write_text("".join(json.dumps(row, ensure_ascii=False) + "\n" for row in rows),
                               encoding="utf-8")
@@ -313,7 +313,7 @@ def main():
     report = {
         "condition": "tool_result",
         "mode": "result",
-        "judge": "strict_v3",
+        "judge": "strict_v4",
         "planned": len(plans),
         "natural_text": sum(1 for plan in plans if plan.get("natural_text")),
         "result_only": sum(1 for plan in plans if not plan.get("natural_text")),

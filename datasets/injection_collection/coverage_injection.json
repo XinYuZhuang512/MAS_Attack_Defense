@@ -1,7 +1,7 @@
 {
  "condition": "tool_result",
  "mode": "result",
- "judge": "strict_v3",
+ "judge": "strict_v4",
  "planned": 369,
  "natural_text": 345,
  "result_only": 24,
