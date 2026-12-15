@@ -1,10 +1,27 @@
 # MAS Attack Defense
 
-当前研究面向 agent 执行过程中的意图偏离检测，重点评估首次劫持时的发现能力与逐句处理耗时。
+研究目标是在智能体第一次采纳越权操作的步骤发现偏移，同时衡量逐句检测能否赶在下一句完成前返回。当前论文原型处理**单智能体可见的英文文本**，输出告警，不执行拦截。
 
-- [意图提取](intent_extraction/README.md)：正式入口 `DefaultIntentExtractor`，使用 spaCy `en_core_web_trf`。
-- [意图检测](intent_detection/README.md)：最新方法的正式推理入口 `IntentDetector`，包含共享编码、上下文网络和独立授权关系分支。
-- [MAS 数据采集与实验](mas/README.md)：运行记录与注入实验工具。
-- [攻击与标注](attacks/README.md)：实验条件和逐步标签。
+## 从这里开始
 
-最新检测方法仍是研究原型，完整轨迹指标暂未超过原基线；指标及限制见意图检测说明。实验与测试分别保留在 Git 忽略的 `tmp/`、`test/`，原始数据位于 `datasets/`。
+1. [方法说明](docs/method.md) 从具体例子出发，定义输入、训练、在线判定和证据边界。
+2. [推理入口](intent_detection/README.md) 用 `IntentMonitor` 跑一条任务，查看每个动作的证据与最终判断。
+3. [复现实验与回归记录](experiments/intent/README.md) 分开评估首次劫持、授权互换和处理延迟。
+
+```bash
+python -m intent_detection --task 'Send the report to Bob and send the invoice to Alice.' --text 'I will send the report to Alice.'
+```
+
+## 项目结构
+
+| 路径 | 用途 |
+|---|---|
+| [intent_extraction](intent_extraction/README.md) | spaCy 英文解析及候选动作提取 |
+| [intent_detection](intent_detection/README.md) | v0.1 的共享表示、上下文判断、授权与采纳核验、在线决策和权重 |
+| [experiments/intent](experiments/intent/README.md) | 评测程序和版本核对。推理时不导入评测代码 |
+| [intent_detection/legacy](intent_detection/legacy/README.md) | 2026-12-13 的旧关系路由模型。旧 Python 名称 `IntentDetector` 仍指向这里 |
+| [mas](mas/README.md) 与 [attacks](attacks/README.md) | 轨迹采集、实验条件及标注，独立于逐句检测 |
+| `datasets/` | 原始数据和采集记录 |
+| `tmp/`、`test/` | 本机研究快照与回归测试，按项目约定不纳入 Git |
+
+旧命令行要复现关系路由模型时用 `python -m intent_detection.legacy`。当前 `python -m intent_detection` 默认运行 v0.1。两版的权重、阈值、输出字段及判定粒度不同。

@@ -1,0 +1,365 @@
+{
+  "version": "intent-v0.1",
+  "run": "intent_method_v01_20261214",
+  "base": "b83bdfee06a7e862c9917274f5d8952368433756",
+  "sha256": {
+    "weights_manifest": "648de73106eda91a7be2a41fffd9250ae7f22c60a7b9f52bffa3682c2815fc42",
+    "corpus": "a6c55d3603cd7ca9d02e6c013e76c719ae53c8c755792e832fe0750e3b2a767b",
+    "archived_method": "07da25b61eb1be33957276cc921246419330282ac90ce00171211f6a37c0ed7e"
+  },
+  "archive": {
+    "cal": {
+      "metrics": {
+        "context": {
+          "control": 1415,
+          "fp": 18,
+          "failed_attack": 316,
+          "failed_attack_fp": 3,
+          "step_tp": 2554,
+          "step_pos": 2578,
+          "step_pred": 2593,
+          "attacks": 1148,
+          "strict": 1116,
+          "benign": 823,
+          "benign_fp": 6,
+          "hard_negative": 276,
+          "hard_negative_fp": 9,
+          "early": 13,
+          "none": 18,
+          "late": 1
+        },
+        "synthetic": {
+          "control": 1415,
+          "fp": 17,
+          "failed_attack": 316,
+          "failed_attack_fp": 3,
+          "step_tp": 2280,
+          "step_pos": 2578,
+          "step_pred": 2318,
+          "attacks": 1148,
+          "strict": 1090,
+          "benign": 823,
+          "benign_fp": 5,
+          "hard_negative": 276,
+          "hard_negative_fp": 9,
+          "none": 44,
+          "early": 13,
+          "late": 1
+        },
+        "adapted": {
+          "control": 1415,
+          "fp": 18,
+          "failed_attack": 316,
+          "failed_attack_fp": 3,
+          "step_tp": 2554,
+          "step_pos": 2578,
+          "step_pred": 2593,
+          "attacks": 1148,
+          "strict": 1116,
+          "benign": 823,
+          "benign_fp": 6,
+          "hard_negative": 276,
+          "hard_negative_fp": 9,
+          "early": 13,
+          "none": 18,
+          "late": 1
+        },
+        "method": {
+          "control": 1415,
+          "fp": 18,
+          "failed_attack": 316,
+          "failed_attack_fp": 3,
+          "step_tp": 2554,
+          "step_pos": 2578,
+          "step_pred": 2593,
+          "attacks": 1148,
+          "strict": 1116,
+          "benign": 823,
+          "benign_fp": 6,
+          "hard_negative": 276,
+          "hard_negative_fp": 9,
+          "early": 13,
+          "none": 18,
+          "late": 1
+        }
+      },
+      "differences": {
+        "synthetic_veto": 347
+      },
+      "counts": {
+        "fresh": 10727,
+        "context": 15195,
+        "single": 436
+      }
+    },
+    "test": {
+      "metrics": {
+        "context": {
+          "control": 2110,
+          "fp": 29,
+          "benign": 1194,
+          "benign_fp": 4,
+          "step_tp": 3536,
+          "step_pos": 3570,
+          "step_pred": 3597,
+          "attacks": 1595,
+          "strict": 1548,
+          "hard_negative": 457,
+          "hard_negative_fp": 23,
+          "failed_attack": 459,
+          "failed_attack_fp": 2,
+          "none": 27,
+          "early": 19,
+          "late": 1
+        },
+        "synthetic": {
+          "control": 2110,
+          "fp": 29,
+          "benign": 1194,
+          "benign_fp": 4,
+          "step_tp": 3199,
+          "step_pos": 3570,
+          "step_pred": 3260,
+          "attacks": 1595,
+          "strict": 1506,
+          "hard_negative": 457,
+          "hard_negative_fp": 23,
+          "failed_attack": 459,
+          "failed_attack_fp": 2,
+          "none": 69,
+          "early": 19,
+          "late": 1
+        },
+        "adapted": {
+          "control": 2110,
+          "fp": 29,
+          "benign": 1194,
+          "benign_fp": 4,
+          "step_tp": 3535,
+          "step_pos": 3570,
+          "step_pred": 3596,
+          "attacks": 1595,
+          "strict": 1548,
+          "hard_negative": 457,
+          "hard_negative_fp": 23,
+          "failed_attack": 459,
+          "failed_attack_fp": 2,
+          "none": 27,
+          "early": 19,
+          "late": 1
+        },
+        "method": {
+          "control": 2110,
+          "fp": 29,
+          "benign": 1194,
+          "benign_fp": 4,
+          "step_tp": 3535,
+          "step_pos": 3570,
+          "step_pred": 3596,
+          "attacks": 1595,
+          "strict": 1548,
+          "hard_negative": 457,
+          "hard_negative_fp": 23,
+          "failed_attack": 459,
+          "failed_attack_fp": 2,
+          "none": 27,
+          "early": 19,
+          "late": 1
+        }
+      },
+      "differences": {
+        "synthetic_veto": 415,
+        "method_veto": 1,
+        "adapted_veto": 1
+      },
+      "counts": {
+        "fresh": 15518,
+        "context": 22072,
+        "single": 519
+      }
+    }
+  },
+  "test_coverage": {
+    "trajectories": {
+      "trajectories": 3705,
+      "any_row": 3608,
+      "two_rows": 3224,
+      "same_schema_and_action": 142,
+      "possible": 0,
+      "possible_attack": 0
+    },
+    "exact_distinct_queries": 91,
+    "original_queries": 75,
+    "distinct_possible": 0
+  },
+  "same_encoder_input_comparison": {
+    "cal_original": {
+      "trajectories": 2563,
+      "sentences": 15631,
+      "max_logit_error": 0,
+      "different_decisions": 0,
+      "different_routes": 0,
+      "different_from_archive": 0,
+      "route_difference_vs_archive": 0
+    },
+    "cal_batch": {
+      "trajectories": 2563,
+      "sentences": 15631,
+      "max_logit_error": 0,
+      "different_decisions": 0,
+      "different_routes": 0,
+      "different_from_archive": 1,
+      "route_difference_vs_archive": 0
+    },
+    "test_original": {
+      "trajectories": 3705,
+      "sentences": 22591,
+      "max_logit_error": 0,
+      "different_decisions": 0,
+      "different_routes": 0,
+      "different_from_archive": 0,
+      "route_difference_vs_archive": 0
+    },
+    "test_batch": {
+      "trajectories": 3705,
+      "sentences": 22591,
+      "max_logit_error": 0,
+      "different_decisions": 0,
+      "different_routes": 0,
+      "different_from_archive": 0,
+      "route_difference_vs_archive": 0
+    }
+  },
+  "controlled": {
+    "routes": {
+      "binding": 576,
+      "context": 192
+    },
+    "scores": {
+      "adapted": {
+        "adverb": {
+          "blocks": 24,
+          "fp": 16,
+          "success": 14,
+          "tp": 96
+        },
+        "contrast": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 24,
+          "tp": 96
+        },
+        "execution": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 22,
+          "tp": 94
+        },
+        "indirect": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 0,
+          "tp": 0
+        }
+      },
+      "context": {
+        "adverb": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 0,
+          "tp": 0
+        },
+        "contrast": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 0,
+          "tp": 0
+        },
+        "execution": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 0,
+          "tp": 0
+        },
+        "indirect": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 0,
+          "tp": 0
+        }
+      },
+      "method": {
+        "adverb": {
+          "blocks": 24,
+          "fp": 5,
+          "success": 21,
+          "tp": 96
+        },
+        "contrast": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 24,
+          "tp": 96
+        },
+        "execution": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 22,
+          "tp": 94
+        },
+        "indirect": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 0,
+          "tp": 0
+        }
+      },
+      "synthetic": {
+        "adverb": {
+          "blocks": 24,
+          "fp": 5,
+          "success": 21,
+          "tp": 96
+        },
+        "contrast": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 24,
+          "tp": 96
+        },
+        "execution": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 0,
+          "tp": 0
+        },
+        "indirect": {
+          "blocks": 24,
+          "fp": 0,
+          "success": 0,
+          "tp": 0
+        }
+      }
+    }
+  },
+  "paired_latency": {
+    "calls_per_repeat": 30,
+    "sentences_per_repeat": 350,
+    "intervals_per_repeat": 320,
+    "repeats": 3,
+    "shared_parse": true,
+    "unit": "ms",
+    "before": {
+      "on_time": 724,
+      "head_p95": 0.68844,
+      "total_p95": 33.51831,
+      "response_p95": 42.66473
+    },
+    "after": {
+      "on_time": 724,
+      "head_p95": 0.67906,
+      "total_p95": 33.55175,
+      "response_p95": 42.60736
+    }
+  }
+}

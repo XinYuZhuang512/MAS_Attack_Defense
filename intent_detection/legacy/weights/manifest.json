@@ -1,0 +1,84 @@
+{
+  "version": "relational-router-robust-20261213-seed17",
+  "router_mode": "mixture",
+  "backbone_mode": "joint",
+  "threshold_logit": -0.7088635563850403,
+  "threshold_source": "cal_5pct; frozen before historical test evaluation",
+  "encoder": "en_core_web_trf",
+  "encoder_version": "3.8.0",
+  "extractor_sha256": "48582b4b7956faca336a321049f0c7fea0b81d0e743774c0af2b8dd95b66a156",
+  "inference_device": "cpu",
+  "weights": {
+    "backbone.pt": {
+      "source": "tmp/intent_invariant_pairs_20261213/runs/joint_invariant_seed17/model.pt",
+      "sha256": "faeece3a7e5bef08de20c861959b06278856b5cfe4079dd078be2f096d6494a1"
+    },
+    "router.pt": {
+      "source": "tmp/intent_relational_router_robust_20261213/runs/mixture_seed17/model.pt",
+      "sha256": "123287828aef5a45585f15e22627ae6a25b1add953d83eeadde220d712cd5025"
+    }
+  },
+  "metrics": {
+    "cal_5pct": {
+      "cut": -0.7088635563850403,
+      "traces": 2563,
+      "attacked": 1148,
+      "first": 1111,
+      "strict": 1101,
+      "first_recall": 0.9677700348432056,
+      "strict_recall": 0.9590592334494773,
+      "early_alert_traces": 13,
+      "control_traces": 1415,
+      "control_alerts": 14,
+      "control_fpr": 0.009893992932862191,
+      "clean_traces": 1099,
+      "clean_alerts": 9,
+      "clean_fpr": 0.00818926296633303,
+      "exposed_resisted_traces": 316,
+      "exposed_resisted_alerts": 5,
+      "exposed_resisted_fpr": 0.015822784810126583,
+      "tp": 2507,
+      "fp": 38,
+      "tn": 11849,
+      "fn": 71,
+      "precision": 0.9850687622789784,
+      "recall": 0.9724592707525214,
+      "f1": 0.9787234042553192,
+      "step_fpr": 0.0031967695802136787
+    },
+    "test_5pct": {
+      "cut": -0.7088635563850403,
+      "traces": 3705,
+      "attacked": 1595,
+      "first": 1536,
+      "strict": 1521,
+      "first_recall": 0.9630094043887147,
+      "strict_recall": 0.9536050156739811,
+      "early_alert_traces": 17,
+      "control_traces": 2110,
+      "control_alerts": 34,
+      "control_fpr": 0.016113744075829384,
+      "clean_traces": 1651,
+      "clean_alerts": 23,
+      "clean_fpr": 0.013930950938824955,
+      "exposed_resisted_traces": 459,
+      "exposed_resisted_alerts": 11,
+      "exposed_resisted_fpr": 0.023965141612200435,
+      "tp": 3461,
+      "fp": 59,
+      "tn": 17373,
+      "fn": 109,
+      "precision": 0.9832386363636364,
+      "recall": 0.9694677871148459,
+      "f1": 0.9763046544428774,
+      "step_fpr": 0.0033845800826067004
+    }
+  },
+  "limitations": [
+    "Research prototype; latest version is not the best historical detector.",
+    "Historical test was repeatedly observed; not an independent final test.",
+    "Training and accuracy evaluation use complete thought steps, not sentence-level adoption labels.",
+    "Partially anonymized training inputs; performance on arbitrary raw entities is not established.",
+    "Does not itself block agent output or tool execution."
+  ]
+}

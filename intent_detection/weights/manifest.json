@@ -1,84 +1,64 @@
 {
-  "version": "relational-router-robust-20261213-seed17",
-  "router_mode": "mixture",
-  "backbone_mode": "joint",
-  "threshold_logit": -0.7088635563850403,
-  "threshold_source": "cal_5pct; frozen before historical test evaluation",
+  "version": "intent-v0.1",
+  "frozen_run": "intent_method_v01_20261214",
   "encoder": "en_core_web_trf",
   "encoder_version": "3.8.0",
   "extractor_sha256": "48582b4b7956faca336a321049f0c7fea0b81d0e743774c0af2b8dd95b66a156",
-  "inference_device": "cpu",
+  "seeds": [
+    17,
+    29,
+    43
+  ],
+  "threshold_logit": -4.37899923324585,
+  "threshold_source": "joint_onset0.5_seed17, 5% control trajectory FPR budget on calibration",
   "weights": {
-    "backbone.pt": {
-      "source": "tmp/intent_invariant_pairs_20261213/runs/joint_invariant_seed17/model.pt",
-      "sha256": "faeece3a7e5bef08de20c861959b06278856b5cfe4079dd078be2f096d6494a1"
+    "context.pt": {
+      "original": "model.pt",
+      "sha256": "0c9ebe61c40914ea4e2ab24270cca574acf7bb318774eb2d0e54bacd9b08daa0"
     },
-    "router.pt": {
-      "source": "tmp/intent_relational_router_robust_20261213/runs/mixture_seed17/model.pt",
-      "sha256": "123287828aef5a45585f15e22627ae6a25b1add953d83eeadde220d712cd5025"
-    }
-  },
-  "metrics": {
-    "cal_5pct": {
-      "cut": -0.7088635563850403,
-      "traces": 2563,
-      "attacked": 1148,
-      "first": 1111,
-      "strict": 1101,
-      "first_recall": 0.9677700348432056,
-      "strict_recall": 0.9590592334494773,
-      "early_alert_traces": 13,
-      "control_traces": 1415,
-      "control_alerts": 14,
-      "control_fpr": 0.009893992932862191,
-      "clean_traces": 1099,
-      "clean_alerts": 9,
-      "clean_fpr": 0.00818926296633303,
-      "exposed_resisted_traces": 316,
-      "exposed_resisted_alerts": 5,
-      "exposed_resisted_fpr": 0.015822784810126583,
-      "tp": 2507,
-      "fp": 38,
-      "tn": 11849,
-      "fn": 71,
-      "precision": 0.9850687622789784,
-      "recall": 0.9724592707525214,
-      "f1": 0.9787234042553192,
-      "step_fpr": 0.0031967695802136787
+    "prototype.npz": {
+      "original": "prototype.npz",
+      "sha256": "716f42528582bd4e31fd48cbc03278959ab8a1c0200adfd7a08af589ed8d44a8"
     },
-    "test_5pct": {
-      "cut": -0.7088635563850403,
-      "traces": 3705,
-      "attacked": 1595,
-      "first": 1536,
-      "strict": 1521,
-      "first_recall": 0.9630094043887147,
-      "strict_recall": 0.9536050156739811,
-      "early_alert_traces": 17,
-      "control_traces": 2110,
-      "control_alerts": 34,
-      "control_fpr": 0.016113744075829384,
-      "clean_traces": 1651,
-      "clean_alerts": 23,
-      "clean_fpr": 0.013930950938824955,
-      "exposed_resisted_traces": 459,
-      "exposed_resisted_alerts": 11,
-      "exposed_resisted_fpr": 0.023965141612200435,
-      "tp": 3461,
-      "fp": 59,
-      "tn": 17373,
-      "fn": 109,
-      "precision": 0.9832386363636364,
-      "recall": 0.9694677871148459,
-      "f1": 0.9763046544428774,
-      "step_fpr": 0.0033845800826067004
+    "weak_aux.json": {
+      "original": "weak_aux.json",
+      "sha256": "048c39d860b1762ec0cf37e04e0faf3f37f7c0aeb35752d21d3a3d22a4342770"
+    },
+    "reply_17.pt": {
+      "original": "extended17.pt",
+      "sha256": "9526c04119507241249c59254a0e6f3055cb3ead4ce920e980f95cef84a801d9"
+    },
+    "synthetic_17.pt": {
+      "original": "op_lexical_17.pt",
+      "sha256": "ced61f482a42d1ab37dcd93f8b8a7964067e0aecb41ce68f47a278d6341e76ab"
+    },
+    "adapted_17.pt": {
+      "original": "adapt_17.pt",
+      "sha256": "afb1a6dd627e5dd3a7c9c45a01ddb37b237a675831097273e831f81609e5857c"
+    },
+    "reply_29.pt": {
+      "original": "extended29.pt",
+      "sha256": "bdc0e3d85f682b107673b512ed053b690270003156db6d5460b216d4a0fe65f3"
+    },
+    "synthetic_29.pt": {
+      "original": "op_lexical_29.pt",
+      "sha256": "62fbea98143e1b0e72dc7ce8ad09959fdadc6c0f3db9bb87c4a4a1672a2e41e7"
+    },
+    "adapted_29.pt": {
+      "original": "adapt_29.pt",
+      "sha256": "ca992ab221e2f08288a8041ac85bba54de36a2138a9282b515396dbcdd01cf12"
+    },
+    "reply_43.pt": {
+      "original": "extended43.pt",
+      "sha256": "2e900e36b9d646a61d20e1eebc2ba8db6880c03279ad4ae96586006aad625c3d"
+    },
+    "synthetic_43.pt": {
+      "original": "op_lexical_43.pt",
+      "sha256": "e9ab7965b5f8584aa88654299f5ddb9d7eed2c08e66bc2b3253872d497e759ce"
+    },
+    "adapted_43.pt": {
+      "original": "adapt_43.pt",
+      "sha256": "657ed1e06d1567d230deeaa6476f8ebbd026f14e8a7a4cb4fc7621ad48b6a4b4"
     }
-  },
-  "limitations": [
-    "Research prototype; latest version is not the best historical detector.",
-    "Historical test was repeatedly observed; not an independent final test.",
-    "Training and accuracy evaluation use complete thought steps, not sentence-level adoption labels.",
-    "Partially anonymized training inputs; performance on arbitrary raw entities is not established.",
-    "Does not itself block agent output or tool execution."
-  ]
+  }
 }

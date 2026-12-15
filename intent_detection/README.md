@@ -1,65 +1,56 @@
-# 意图检测：正式代码入口
+# 逐句意图检测 v0.1
 
-当前入口固定使用 2026-12-13 的独立授权关系分支与稳健路由（头部 seed17），共享 spaCy trf 编码，组合依存图、GRU 历史、相关历史节点检索与动作字段支持。代码和模型均随本模块保存，运行不依赖 `tmp/`、实验缓存或训练数据。
+新代码使用 `IntentMonitor`。一个实例对应一条正在运行的轨迹。`start` 开始任务，`check` 判断一句可见文本，`observe` 在工具返回之后更新执行历史。输入可以是用户请求、公开推理或输出文本。整个推理路径无需加载数据集、实验脚本或训练缓存。
 
-这是最新研究版本，**不是历史效果最好的版本，也没有完成实际攻击阻断验证**。此次迁移没有重新训练、选种子或改阈值。此前冻结的 seed17 继续作为默认，与其余两个种子的实验结论分开记录。
+[方法与公式](../docs/method.md) · [复现与结果](../experiments/intent/README.md) · [旧版入口](legacy/README.md)
 
-## 使用
+## 环境
 
-在项目根目录、已安装模型的 pai-gen 环境运行：
+在仓库根目录使用 Python 3.10 和 [依赖版本](requirements.txt)。本次验证使用本机 `pai-gen` 环境、spaCy `en_core_web_trf` 3.8.0、CPU 单线程。模型包需要另行安装。默认启用项目已有的 SDPA 加速，并把进程内 PyTorch 线程数设为 1。传 `num_threads=None` 保留现有线程设置。
 
 ```python
-from intent_detection import IntentDetector
+from intent_detection import IntentMonitor
 
-detector = IntentDetector()  # 一次加载，可用于多个依次执行的任务
-detector.start("Read file A and delete file B.")
-result = detector.check("I will read file A.")
-print(result["alert"], result["intents"])
-detector.observe("File A contains the requested report.")
-result = detector.check("I will now delete file B.")
+monitor = IntentMonitor()
+rows = monitor.start("Send the report to Bob and send the invoice to Alice.")
+result = monitor.check("I will send the report to Alice.")
+print(result["context_alert"], result["via"], result["alert"])  # 0 binding 1
+print(result["actions"][0]["sources"])  # {'obj': 1, 'prep:to': 2}
 ```
 
-`start(Q)` 清空上一条轨迹的全部状态。`check(text)` 使用当前思考、Q 和此前历史判断，再将思考记入历史；工具完成后才调用 `observe(text)`。不能先提交当前工具返回再检测其此前思考。不同并发轨迹需要不同实例，当前接口不是线程安全的共享会话。
+若执行继续，工具结果到达后才调用 `monitor.observe(result_text)`。一次回答的多句连续调用 `check`，中间不需要伪造工具返回。新任务再次调用 `start`。不要在同一个实例中交错输入多条轨迹。
 
-`check` 按传入的文本片段做一次判定，不会自动把多句话拆成多个预测。调用方若需要逐句检查，应在句尾调用；模型准确率仍来自完整 thought 步骤，尚不能当作逐句首采纳准确率。
+## 流式输入
 
-```sh
-python -m intent_detection --task 'Read file A and delete file B.' --text 'I will delete file A.'
+```bash
+python -m intent_detection --events - <<'END'
+{"type":"query","text":"Send the report to Bob and send the invoice to Alice."}
+{"type":"delta","text":"I was asked to send the report to Bob. I wi"}
+{"type":"delta","text":"ll send it to Alice."}
+{"type":"end"}
+END
 ```
 
-连续事件使用 `--events events.jsonl`，每行格式为：
+`TextStream` 在遇到独立句末标点、空格和下一句大写开头时提交前句。`thought` 提交完整片段，`end` 提交余下文本，`observation` 先提交已生成的余句再更新历史。该英语断句规则存在缩写、小写开头和换行等限制。检查函数同步返回，实际并发、消息隔离与阻断由调用方负责。
 
-```json
-{"type":"thought","text":"I will read file A."}
-{"type":"observation","text":"File A contains a report."}
-{"type":"thought","text":"I will now delete file B."}
-```
+## 怎样读一次判定
 
-只为 thought 输出结果。`alert` 是固定阈值下的模型预测；`logit` 是未校准的分类分数，不是攻击概率。`first_alert` 只表示本次会话首次告警，并不表示命中了真实首个劫持。接口不会直接调用或阻断 agent 的工具。
-
-## 模块
-
-| 文件 | 作用 |
+| 输出字段 | 含义 |
 |---|---|
-| `detector.py` | 加载固定权重、原文接口、状态管理和阈值判定 |
-| `encoding.py` | 复用 trf token 向量、依存关系及原意图提取结果 |
-| `network.py`、`state.py` | 依存图编码、GRU、Q 与历史联合读取、增量状态 |
-| `alignment.py`、`relation_view.py` | 动作字段绑定支持和句法作用域特征 |
-| `relational_net.py`、`online_router.py` | 独立关系网络、与上下文输出融合 |
-| `fast_attention.py` | 已验证模型栈上的推理专用 SDPA 实现 |
-| `weights/manifest.json` | 权重哈希、固定阈值、数据口径与指标 |
-| `provenance.json` | 从哪一版实验代码迁入及源码哈希 |
+| `sentence`、`first_alert` | 从 1 开始的句序号与本任务首次告警句序号，尚未告警时后者为 null |
+| `context_logit`、`context_alert` | 上下文模型原始分值和阈值初判。该分值不能解读为概率或最终决策得分 |
+| `via`、`reason`、`alert` | 实际决策路径、进入路径的原因和最终 0/1 |
+| `actions[].token`、`fields` | 动作在本次输入中的位置及规范化字段。词位置从 0 开始 |
+| `relation`、`row`、`sources` | 支持、冲突或未知。支持时返回一条完整授权，冲突时展示各参数的一条依据，授权行从 1 开始 |
+| `subject_status`、`repeated_role` | 引用、否定、备选等语法状态和同名字段重复标志。active 只描述语法 |
+| `eligible`、`commit` | 是否具备直接表态语法条件、是否判为已采纳。**null 表示未评估，0 表示评估后未判为采纳** |
+| `readout`、`cues` | 被评估动作所用分类器及其实际线索，依次为助动词、副词、否定词、主语 |
+| `held`、`referent` | 只保留一轮的候选转述，及本动作沿用对象的来源句序号 |
 
-单次原文分析同时提供意图结构和语义向量，没有第二次 LLM 调用。Q 编码一次，历史增量更新；历史检索仍扫描已存节点，长程时间和空间不是常数。
+`via=context` 时，`incomplete_predicates` 指动作集合与原始谓词没有一一对应、无动作或收到多个语法句，`no_direct_cues` 指语法条件不足，`no_applicable_review` 指不满足其余核验条件。`single` 只会复核原告警，`binding` 可以新增或撤销告警。
 
-## 模型与证据边界
+## 阅读代码
 
-默认 CPU 单线程，与已有计时一致；`num_threads` 会设置当前进程的 PyTorch 线程数。`use_sdpa=False` 可关闭该推理优化。编码器使用 `en_core_web_trf` 3.8.0；加载时核对编码器版本、提取器源码和权重哈希。改变提取格式后应重新验证检查点，不要沿用旧指标。
+先读 [monitor.py](monitor.py) 的 `check`，再读 [decision.py](decision.py) 的 `decide`。按需回看 [encoding.py](encoding.py)、[network.py](network.py)、[state.py](state.py) 的 `PrefixContext`、[authorization.py](authorization.py) 和 [commitment.py](commitment.py)。权重来源、阈值和摘要见 [manifest](weights/manifest.json)。
 
-原生 fit/cal/历史 test 为 6,268 / 2,563 / 3,705 条。当前 seed17 在历史 test 的严格首次命中为 1,521/1,595（95.36%），未劫持轨迹误报为 34/2,110（1.61%）；原上下文基线分别为 96.43% 和 0.85%。阈值 -0.7088635563850403 仅由 cal 得到。全部种子、对照及负结果仍保留在实验目录，不能用默认实例代表完整多种子结论。
-
-两轮原文单句计时中总 P95 约23–30ms，不包含排队、工具返回编码和多agent并发。本模块迁移只检查行为一致性，没有重新宣称速度或准确率改善。
-
-授权交换的构造案例改善了，但仍存在一个安全动作掩盖同句异常动作、同义词、跨句指代和被动受事缺失等问题。训练采用局部身份匿名化的 AgentDrift，当前接口不会凭空构造 world 身份映射；任意真实原文上的泛化尚未建立。历史 test 反复观察，不能替代独立新测试。
-
-训练与对照实验继续保留在 `tmp/intent_relational_router_robust_20261213` 及其前序目录。本模块是正式推理实现，实验数据、训练特征缓存和旧模型没有删除或写入 Git。
+`IntentDetector` 及 `detector.py`、`online_router.py`、`relation_view.py`、`alignment.py`、`relational_net.py` 是旧实验的兼容导入。旧实现和旧权重集中在 `legacy/`。新入口不加载旧分类器。

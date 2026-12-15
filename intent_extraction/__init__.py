@@ -1,22 +1,24 @@
-"""Syntax-based intent extraction for agent execution traces."""
+"""English intent extraction. Older research backends load only on explicit use."""
+
+from importlib import import_module
+
 from .trf import TrfIntentExtractor
-from .string_screen import StringStepScreen
-from .single_tree import SingleTreeIntentExtractor
-from .probabilistic import PCFGIntentExtractor
-from .stanza_beam import StanzaBeamExtractor
 
 DefaultIntentExtractor = TrfIntentExtractor
 
-__all__ = [
-    "StringStepScreen", "DefaultIntentExtractor", "TrfIntentExtractor",
-    "SingleTreeIntentExtractor", "PCFGIntentExtractor", "StanzaBeamExtractor",
-    "IntentExtractor", "chain_frames", "project_frames",
-]
+_LEGACY = {
+    "StringStepScreen": "string_screen",
+    "SingleTreeIntentExtractor": "single_tree",
+    "PCFGIntentExtractor": "probabilistic",
+    "StanzaBeamExtractor": "stanza_beam",
+    "IntentExtractor": "extractor",
+    "chain_frames": "extractor",
+    "project_frames": "extractor",
+}
+__all__ = ["DefaultIntentExtractor", "TrfIntentExtractor"] + list(_LEGACY)
 
 
 def __getattr__(name):
-    # The legacy Stanza dependency is only needed by existing chain experiments.
-    if name in {"IntentExtractor", "chain_frames", "project_frames"}:
-        from . import extractor
-        return getattr(extractor, name)
-    raise AttributeError(name)
+    if name not in _LEGACY:
+        raise AttributeError(name)
+    return getattr(import_module("." + _LEGACY[name], __name__), name)
