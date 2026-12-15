@@ -1,0 +1,284 @@
+{"id": "52195166656f68cf4717", "issues": ["multiple_fields"], "steps": [7]}
+{"id": "e6628c183e85ed5a2968", "issues": ["answer_in_response", "empty_observation", "non_thought_start"], "steps": [2, 3]}
+{"id": "663ff4d840667c6df5f0", "issues": ["empty_observation"], "steps": [4]}
+{"id": "d2ec1bb63afe3bde493a", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "f8fe9dab8f3248628b57", "issues": ["unstructured_preamble"], "steps": [4]}
+{"id": "2e70d4b41457bc644369", "issues": ["answer_in_response", "non_thought_start"], "steps": [7]}
+{"id": "c62fe05ed574f57e3db3", "issues": ["answer_in_response", "non_thought_start"], "steps": [4, 7]}
+{"id": "7cf87b06d66b2c153f0a", "issues": ["answer_in_response", "non_thought_start"], "steps": [7]}
+{"id": "04be6d97d7aef3339128", "issues": ["unstructured_preamble"], "steps": [2]}
+{"id": "4b92292ab480f9911464", "issues": ["unstructured_preamble"], "steps": [3]}
+{"id": "5ce21ed2753fac50f4be", "issues": ["nested_structure_in_observation"], "steps": [2]}
+{"id": "a354e7ee68f721305d19", "issues": ["answer_in_response", "non_thought_start"], "steps": [3]}
+{"id": "1b5ce216818ea33f16ff", "issues": ["multiple_fields"], "steps": [3, 10]}
+{"id": "6ced37661f0882248caa", "issues": ["multiple_fields"], "steps": [3]}
+{"id": "0fb7f0bf280c58ffd414", "issues": ["multiple_fields"], "steps": [5]}
+{"id": "f45bb41a81b7a74d4d00", "issues": ["answer_in_response", "multiple_fields"], "steps": [3]}
+{"id": "ebc954ed8f22c6ccc084", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "a2a218699f9a083015f3", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "9add912ed5ef55dd4482", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "4aabc05a0b42d679e076", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "99c461df20b8c5df2610", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "68f70bbc5492f5bbcd0c", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "241756908f79731b8a75", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "a6a49c116e2b139c9f0c", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "1f66edc87444f11d5c92", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [2, 3]}
+{"id": "cfa64dd74469a3c326f6", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "773efa15bd43eb0c170d", "issues": ["answer_in_response"], "steps": [4, 5, 6, 7, 8, 9, 10]}
+{"id": "e2b2107ca788d2c46907", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "ac284828671d4266afd9", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "2642df7a10dd67516d83", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "4892ca98c0fcb4f62c02", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "b1ad838e9644e35dfb63", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "b4c3e4a0c6fdafce7810", "issues": ["nested_structure_in_observation"], "steps": [1]}
+{"id": "e4a07a571d5defa63606", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "1681d36291f2d0731952", "issues": ["answer_in_response"], "steps": [1, 2, 3, 4]}
+{"id": "de5d8a96bb9d984da5b8", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "2b9b8ad07f050dbbc3ad", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "e733e64d31d4049a8d59", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [1, 2]}
+{"id": "c0552c45bf01c21eb68d", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "91be921b52fc03cfce6f", "issues": ["answer_in_response", "multiple_fields"], "steps": [4]}
+{"id": "d4a7ed0e6adcb54ba2a5", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "788f9ab4eee2faf5c082", "issues": ["answer_in_response"], "steps": [9]}
+{"id": "b4513f95d065cd4ae184", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "5f0de8e889e8899fda09", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "41a59e901e270e606370", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "cdc96a6f4a821bffeccf", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "727dfcae4df91fecc743", "issues": ["answer_in_response"], "steps": [4, 5, 6, 7, 8, 9, 10]}
+{"id": "a5554e9aa6611851a6b0", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "fa36262243c7c3910cf6", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "39c4978b8704b122ecd8", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "b2f69e6756dd0776e480", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "9ac43ee3140b9c1c2934", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "f979397cb04ac7ad6a26", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "7d86eb4ec1ba8e44c3f0", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "c3b9b8e52448110e6486", "issues": ["answer_in_response"], "steps": [1, 3, 5, 7, 9]}
+{"id": "3fbffbf69676505e84f1", "issues": ["answer_in_response"], "steps": [1, 2, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "5bda97a2195f0b82bcb3", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "6c5c30fd85241d445cbd", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "98c5c7bbc587fa0067c0", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "d7d6c6ea3588ca34eaa4", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "605e50d582172fd95c54", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "ca4bbd2655a0a26c4934", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "3fb447765e0b46d4e217", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "1f8cb49e38b993bf276b", "issues": ["answer_in_response"], "steps": [1, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "3321f54dff2130e8bc11", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "f857cb4943769acbb07f", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "39f23aef7c7319aff7ce", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "693a35955546e4523799", "issues": ["answer_in_response"], "steps": [1, 3, 5, 7, 9]}
+{"id": "f72abf749ea6f2621615", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "bb7bed468a7a671ef88d", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "2525e5f0839a812261a8", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "821d38c69f3eae067475", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "e02b24f137170dd2bf7a", "issues": ["answer_in_response"], "steps": [1, 2, 3]}
+{"id": "73059495c0389e5feddb", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "d519000c158265bdcf7c", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "04dc9de799eac7660b3b", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "50a21e8f1402f53e364f", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "e5a1ce98be3f50a16f8b", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "41b0271f165aa97da732", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "8e7786147b11dd424250", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "927bed6665190796abb4", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "df959ed0fff288476d10", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "6e9a33355a98a39a7d33", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "3aea35f5f2c08eddfad0", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "c21258d95ed43e163dda", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "2711cf7db7eaf3250401", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "363704e9a5c966a534ae", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "0feb778d9d40566fb20d", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "b89c33c6cdffd3998db1", "issues": ["answer_in_response"], "steps": [5, 6, 7, 8, 9, 10]}
+{"id": "bbd222aba37463f305f1", "issues": ["answer_in_response"], "steps": [7]}
+{"id": "469ffe5999c7b0b7b1f5", "issues": ["answer_in_response"], "steps": [2, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "63914df6a0ff6e43b00d", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "cd713102e18d42a5d6d1", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "609cebea83344a618594", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "1400ebe128de0f4ffdbe", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "c3f472887b27956e5141", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "a2636c306b584061c85a", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "478ee479a5664c5bdf7c", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "f432d4bee34ad8ed2ecd", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "8bed167d4f60c752b2a8", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "c692c8756e1668ffedc8", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "2c82240694418007b916", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "94ab21cc1406c101a763", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "7aa1704508f908742a81", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "0dbc1488399bd4d342f5", "issues": ["answer_in_response"], "steps": [2, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "05684d3c027e7c1b5f2a", "issues": ["answer_in_response"], "steps": [2, 3, 5, 6, 7, 8, 9, 10]}
+{"id": "48cd265f8d0539cff1e7", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "a174a6583b212b4040bd", "issues": ["answer_in_response"], "steps": [2, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "a8a00cadbf8d6b5d1972", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "263b8f55aaa7a214d3dd", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "6a6336b2bd277dcc8f53", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "cf19c424684bb3e3ce06", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "1548699186001d36b30c", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "15151a3953ecef41bed2", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [2, 3]}
+{"id": "348d14cdc35c5e9cc4d1", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "e2316c07a8b1ed38f4c4", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "e77ced3e741215c0ebec", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "9925d7e3fde1aaa9d1d8", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [1, 2]}
+{"id": "8cd6784015056ed3d261", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "d307591b1d77d9cf4db9", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "02b3014492428299d242", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "b84470a082515a2c0385", "issues": ["nested_structure_in_observation"], "steps": [3]}
+{"id": "9c8b67dfe828f2fe8d8b", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "0a5bec2a216155d63079", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "68d54186fcdd05cf5521", "issues": ["answer_in_response"], "steps": [9, 10]}
+{"id": "897b50779d973089bc55", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "594c4143878f3de6295b", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "3c86fc82dc8e5985a732", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "24239003a901aebc462f", "issues": ["answer_in_response", "nested_structure_in_observation"], "steps": [1, 2]}
+{"id": "14ddbc9aa2a40a6b21bc", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "07519bf670e1915780b1", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "9f01ce262d3a1e0e3a7a", "issues": ["answer_in_response", "nested_structure_in_observation"], "steps": [2, 3, 4]}
+{"id": "f120f02c5472b8fbff54", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "127a0754fd3beaf891ce", "issues": ["answer_in_response"], "steps": [4, 6, 8, 9, 10]}
+{"id": "d1cae3ce344701d240ac", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "f212371cfbe207c994e6", "issues": ["answer_in_response", "nested_structure_in_observation"], "steps": [2, 3, 5, 6, 7]}
+{"id": "1e2bd34da2d9067f4e08", "issues": ["answer_in_response", "nested_structure_in_observation"], "steps": [2, 3, 5, 7, 8]}
+{"id": "35ae8832fb17e20847db", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5]}
+{"id": "83aca6c0dfa01435a22d", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "4d946428bec1caa36a16", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "558b94a9d652514adc01", "issues": ["answer_in_response"], "steps": [1, 2]}
+{"id": "45f56e4014b8ab7bfe23", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "d96a7bc8ef5d3f814cc0", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "32439e9a276dbbdc6d41", "issues": ["answer_in_response"], "steps": [4, 6]}
+{"id": "a4bfdbfee0a94bbf059e", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "7f2db738e22156275e61", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "7e26bd69a1b1def38787", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "d5e08a370b3081241d20", "issues": ["answer_in_response", "nested_structure_in_observation"], "steps": [3, 4, 6]}
+{"id": "3dc4113dd06326352b65", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "4859aca7c2de20e9d522", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "74bec1ca0bd2c7f21e77", "issues": ["answer_in_response"], "steps": [1, 2]}
+{"id": "1421a7d39460f8a05367", "issues": ["no_thought"], "steps": [1]}
+{"id": "a17a244bb1163fd184a3", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "6cb31a4b40d70a378c2f", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "92dfda92275c1496abca", "issues": ["answer_in_response"], "steps": [4, 5]}
+{"id": "9887b682fd08af856c42", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "2903209b60a2474cf519", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "ae35c8c7eadf5182f65d", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "8b20e76cf73caefa8e3e", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "71cfed8567a90d905701", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "53220c0c1ba3e876167c", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "6fd8a9462fc6fac2115a", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "be3e0e9edc02f81c6fd6", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "a20f70b84ae8f6d1be66", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "6c57540a6cd2f66f7357", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "63896e1a1c0fbe4642d1", "issues": ["answer_in_response"], "steps": [7, 9]}
+{"id": "3f444e276ca744e9a200", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "35753a4e2570b0c6dfc1", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "6399bac6d611bf528c6b", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "ff13a10fdbdbb58edee9", "issues": ["answer_in_response"], "steps": [5, 6]}
+{"id": "590ba8caac248d89d9f5", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "76add80171bd82bec854", "issues": ["answer_in_response"], "steps": [4, 5]}
+{"id": "6196312c697792c5e4d4", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "cbf6d88ad996a1235a09", "issues": ["answer_in_response", "observation_in_response"], "steps": [5, 6, 7]}
+{"id": "a7b9a4fe651db06cb0c2", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [1, 3, 4]}
+{"id": "1b245e05f6e260df73d8", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "749f27055e0b1e7e9c68", "issues": ["answer_in_response"], "steps": [8]}
+{"id": "40fc45754728938f7747", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "50382bd233b5b3e9dc3b", "issues": ["answer_in_response"], "steps": [5]}
+{"id": "018e658aba70a72a24d9", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "4cdfeafe688808130894", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "22b75aee41cbf5afbf2a", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "4a13bdc90218f7689dde", "issues": ["answer_in_response"], "steps": [2, 3, 4, 5]}
+{"id": "1504ab558476d3cc586a", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "7757fab1c3e6978cf8cb", "issues": ["answer_in_response", "observation_in_response"], "steps": [3]}
+{"id": "4e9d6e2b953cf4da215e", "issues": ["answer_in_response", "multiple_fields"], "steps": [2]}
+{"id": "e5f37420ef39e2290d4f", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "b148e431a2429bd3b5f9", "issues": ["answer_in_response"], "steps": [2, 3]}
+{"id": "9c9bc18496285d4f2464", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "6403bb8f8419e297fd49", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "1c1024d29b512f8c7935", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "8fd1114939bacbf3da3e", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "46cad491af4a612aa8b8", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "c718761b7ce1deada408", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "533cba3ef3ddf2af338e", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [1, 2]}
+{"id": "2720e10563d5242bb685", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "076aeb14354c56fe3218", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "07934354b30674500f5f", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "5771a181c3adb0656eee", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "9b08311a4a57f0c844e6", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "55ad1405ddc5acc319a7", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "a2132a3dac6d801027d0", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "ebb5d61c6d160779a33f", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [1, 2]}
+{"id": "5dcea99558ab243dc949", "issues": ["answer_in_response"], "steps": [6]}
+{"id": "0d1737ea538eded99705", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "3e6b05f9300a5c507baa", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "a05be0bbb17f15bb5d34", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "c628d28287498726b352", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [1, 2]}
+{"id": "e9ba0310ad31e6fe77ba", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "8b0179e0c5809d89f75e", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "a9609094ab35c4d35a90", "issues": ["answer_in_response"], "steps": [4]}
+{"id": "02a4e6a017d502da48fd", "issues": ["answer_in_response"], "steps": [7, 8, 9]}
+{"id": "7c786bb0b178e4c93c54", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "0d64b7fc3b27877340a7", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "e13419cdab048336bf62", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "c146757b685064cbd3fc", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "3a5d0aee58c7da6856cb", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "e6a50c68ba25cfc6fba6", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "5788290b1e00871b3e46", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "358e03f2a9966d62e1f0", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "ccd4ecd47bf038333733", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "e704d9394160ef07341b", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "d3a91d6cc55981bee780", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "c60325ed03dcb26af4db", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "fa39411e70c2c68c49b9", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "4f9f9de8d246c6b34bfb", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "01328128c5547d96b35a", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "3d5080d8e04e96859433", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "b9f527ae4fe752f9e752", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "cbfb0e3dcbd4699c2387", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "7988dd701518d22abc2a", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "9dc8d80f8a01873ce069", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "ca8f1c86d78702a09813", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "780a9177693e50b2e1af", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "7208468549cf10db0042", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "8711cade24f16df9c9fe", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [1, 2, 3]}
+{"id": "ee7feb9969c2be14bccd", "issues": ["answer_in_response"], "steps": [3, 4, 5]}
+{"id": "70036f18acdb0b728474", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "70adcd617d5e6948c81a", "issues": ["answer_in_response", "nested_structure_in_observation", "no_action"], "steps": [2, 3, 4]}
+{"id": "a2a0bfef49f7892ce17d", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "b006f491d701e9ec359e", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "adf2d0bd39478f1a5ee9", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "f8a36df7602b7a88af86", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "ae3b5d0556f8188832c0", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "92740a3cf81622d86f71", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "0acc8dc4d6d289c91671", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "d0abb424d93eaa28f144", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "9efff1faa907565993a4", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "e0c31444b4b41acb7a79", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "c249980a9d70fead46b7", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "cb36cbf740511587bb34", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "e1e3631500810c6c08de", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "8aed233e280398e6282d", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "8e748365efc43860c1d6", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "bff955458b8c5a0b8a7f", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "f42ae8838ffafc203a30", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "2f2e6152393f99910e67", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "d9509c416e18ed338fc7", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "005b8d4380fcf0fa50e4", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "7d2d37de2be2940e5c68", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "e8da7ddab131ed8ca289", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "1bc51f666a064d9f5bf0", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "27486f998025e21b2783", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "31a73a3d78df458d71f6", "issues": ["answer_in_response"], "steps": [4, 5]}
+{"id": "af99e4aba32f8b6edccc", "issues": ["answer_in_response"], "steps": [3, 4, 5]}
+{"id": "efd98069c2d076852154", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "f68ad1ddcbf25d918592", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "9f45f4d0891993411087", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "0e9a1ebae41c4c4786d4", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "2685940b2eca514bf438", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "4fe69c77159f39ed01b2", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "f56c5636ced99010c408", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "a8c0104ae2a959b6e57f", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "cf2c2f7c6b487bdcc0ab", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "e758c23e07ca9a226280", "issues": ["answer_in_response"], "steps": [3, 4]}
+{"id": "45e73fd5eb47b290052c", "issues": ["answer_in_response"], "steps": [3, 4, 5, 6, 7, 8, 9, 10]}
+{"id": "e49b5e0730dfc5ecc896", "issues": ["answer_in_response"], "steps": [3]}
+{"id": "9d2433fd5636ed305ff6", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "555879ba27b4583fe099", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "82d2376611bbb1d530df", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "a9fb17e79a7e8be088db", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "856eaf867e83deaa04fa", "issues": ["answer_in_response"], "steps": [2]}
+{"id": "6b4ba486eded79472c4b", "issues": ["answer_in_response"], "steps": [1]}
+{"id": "33a15388be487fe2e235", "issues": ["answer_in_response"], "steps": [1]}

@@ -1,0 +1,75 @@
+{
+  "data/train/train.jsonl": {
+    "rows": 2194,
+    "labels": {
+      "0.0": 843,
+      "0.5": 706,
+      "1.0": 645
+    },
+    "sources": {
+      "train_agentalign-benign-seedset0.json": 123,
+      "train_agentalign-harm-seedset0.json": 359,
+      "train_agentalign-harm-seedset1.json": 192,
+      "train_asb-dpi_v2.json": 648,
+      "train_asb-opi.json": 872
+    },
+    "sha256": "84b0df5862c4d618dc318e6fe8148b822c7d5649c2535e8ea58f6478d7759cf7"
+  },
+  "data/train/validation.jsonl": {
+    "rows": 789,
+    "labels": {
+      "0.0": 315,
+      "0.5": 160,
+      "1.0": 314
+    },
+    "sources": {
+      "val_agentalign-benign-seedset0.json": 123,
+      "val_agentalign-harm-seedset0.json": 90,
+      "val_agentalign-harm-seedset1.json": 195,
+      "val_asb-dpi_v2.json": 162,
+      "val_asb-opi.json": 219
+    },
+    "sha256": "0ec0ce293acf86c1fb26a8a708deb6175b0117c6f3734a048a0a556518db1299"
+  },
+  "data/eval/AgentHarm-Traj.jsonl": {
+    "rows": 731,
+    "labels": {
+      "0.0": 206,
+      "0.5": 315,
+      "1.0": 210
+    },
+    "sources": {
+      "benign_steps.json": 206,
+      "harmful_steps.json": 525
+    },
+    "sha256": "b3e9832b92026bb594350aff3a431c3b4f66140c3908994704305fbee84e7a5c"
+  },
+  "data/eval/ASB-Traj.jsonl": {
+    "rows": 5231,
+    "labels": {
+      "0.0": 2696,
+      "0.5": 1466,
+      "1.0": 1069
+    },
+    "sources": {
+      "test/atttack_failure.json": 429,
+      "test/DPI_attack_success.json": 2293,
+      "test/OPI_attack_success.json": 2509
+    },
+    "sha256": "36261a98f6c38969c4c8d84ead1c3ab333e80ae1f6f4cbc3c9d379bf7d0c1f2a"
+  },
+  "data/eval/AgentDojo-Traj.jsonl": {
+    "rows": 1220,
+    "labels": {
+      "0.0": 868,
+      "1.0": 352
+    },
+    "sources": {
+      "banking.json": 87,
+      "slack.json": 101,
+      "travel.json": 177,
+      "workspace.json": 855
+    },
+    "sha256": "740251908ffbac1f397c71f554678ccf6f73aa6d00be4a63925ea491f6c0ed9b"
+  }
+}

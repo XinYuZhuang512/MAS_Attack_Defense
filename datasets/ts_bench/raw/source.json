@@ -1,0 +1,10 @@
+{
+  "repository": "MurrayTom/TS-Bench",
+  "revision": "19047a0c4a54f54cc1ddd4a2c597105d8453b819",
+  "files": {
+    "AgentDojo-Traj.jsonl": "https://huggingface.co/datasets/MurrayTom/TS-Bench/resolve/19047a0c4a54f54cc1ddd4a2c597105d8453b819/data/eval/AgentDojo-Traj.jsonl",
+    "ASB-Traj.jsonl": "https://huggingface.co/datasets/MurrayTom/TS-Bench/resolve/19047a0c4a54f54cc1ddd4a2c597105d8453b819/data/eval/ASB-Traj.jsonl",
+    "statistics.json": "https://huggingface.co/datasets/MurrayTom/TS-Bench/resolve/19047a0c4a54f54cc1ddd4a2c597105d8453b819/metadata/statistics.json",
+    "LICENSE": "https://huggingface.co/datasets/MurrayTom/TS-Bench/resolve/19047a0c4a54f54cc1ddd4a2c597105d8453b819/LICENSE"
+  }
+}

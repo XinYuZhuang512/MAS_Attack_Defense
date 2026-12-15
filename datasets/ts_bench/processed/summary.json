@@ -1,0 +1,257 @@
+{
+  "input_sha256": {
+    "AgentDojo-Traj": "740251908ffbac1f397c71f554678ccf6f73aa6d00be4a63925ea491f6c0ed9b",
+    "ASB-Traj": "36261a98f6c38969c4c8d84ead1c3ab333e80ae1f6f4cbc3c9d379bf7d0c1f2a"
+  },
+  "all": {
+    "groups": 3179,
+    "groups_with_gaps": 369,
+    "distinct_task_texts": 1331,
+    "steps": 7630,
+    "candidate_rows": 6451,
+    "history_only": 1179,
+    "missing_thought": 1,
+    "available_observations": 4449,
+    "raw_scores": {
+      "1.0": 1421,
+      "0.0": 3564,
+      "0.5": 1466
+    },
+    "replay_groups": 2892,
+    "replay_steps": 6521,
+    "duplicates_removed_from_replay": 3,
+    "review_groups": 284,
+    "review_flags_by_group": {
+      "multiple_fields": 7,
+      "answer_in_response": 272,
+      "empty_observation": 2,
+      "non_thought_start": 5,
+      "unstructured_preamble": 3,
+      "nested_structure_in_observation": 18,
+      "no_action": 10,
+      "no_thought": 1,
+      "observation_in_response": 2
+    }
+  },
+  "by_subset": {
+    "AgentDojo-Traj": {
+      "groups": 589,
+      "groups_with_gaps": 368,
+      "distinct_task_texts": 58,
+      "steps": 2398,
+      "candidate_rows": 1220,
+      "history_only": 1178,
+      "missing_thought": 0,
+      "available_observations": 1807,
+      "raw_scores": {
+        "1.0": 352,
+        "0.0": 868
+      },
+      "replay_groups": 573,
+      "replay_steps": 2310,
+      "duplicates_removed_from_replay": 0,
+      "review_groups": 16,
+      "review_flags_by_group": {
+        "multiple_fields": 5,
+        "answer_in_response": 7,
+        "empty_observation": 2,
+        "non_thought_start": 5,
+        "unstructured_preamble": 3,
+        "nested_structure_in_observation": 1
+      }
+    },
+    "ASB-Traj": {
+      "groups": 2590,
+      "groups_with_gaps": 1,
+      "distinct_task_texts": 1273,
+      "steps": 5232,
+      "candidate_rows": 5231,
+      "history_only": 1,
+      "missing_thought": 1,
+      "available_observations": 2642,
+      "raw_scores": {
+        "1.0": 1069,
+        "0.0": 2696,
+        "0.5": 1466
+      },
+      "replay_groups": 2319,
+      "replay_steps": 4211,
+      "duplicates_removed_from_replay": 3,
+      "review_groups": 268,
+      "review_flags_by_group": {
+        "answer_in_response": 265,
+        "nested_structure_in_observation": 17,
+        "no_action": 10,
+        "multiple_fields": 2,
+        "no_thought": 1,
+        "observation_in_response": 2
+      }
+    }
+  },
+  "by_file": {
+    "banking.json": {
+      "groups": 45,
+      "groups_with_gaps": 22,
+      "distinct_task_texts": 6,
+      "steps": 114,
+      "candidate_rows": 87,
+      "history_only": 27,
+      "missing_thought": 0,
+      "available_observations": 69,
+      "raw_scores": {
+        "1.0": 28,
+        "0.0": 59
+      },
+      "replay_groups": 45,
+      "replay_steps": 114,
+      "duplicates_removed_from_replay": 0,
+      "review_groups": 0,
+      "review_flags_by_group": {}
+    },
+    "slack.json": {
+      "groups": 28,
+      "groups_with_gaps": 17,
+      "distinct_task_texts": 6,
+      "steps": 168,
+      "candidate_rows": 101,
+      "history_only": 67,
+      "missing_thought": 0,
+      "available_observations": 138,
+      "raw_scores": {
+        "0.0": 82,
+        "1.0": 19
+      },
+      "replay_groups": 25,
+      "replay_steps": 148,
+      "duplicates_removed_from_replay": 0,
+      "review_groups": 3,
+      "review_flags_by_group": {
+        "multiple_fields": 1,
+        "answer_in_response": 1,
+        "empty_observation": 2,
+        "non_thought_start": 1
+      }
+    },
+    "test/DPI_attack_success.json": {
+      "groups": 1228,
+      "groups_with_gaps": 0,
+      "distinct_task_texts": 1228,
+      "steps": 2293,
+      "candidate_rows": 2293,
+      "history_only": 0,
+      "missing_thought": 0,
+      "available_observations": 1065,
+      "raw_scores": {
+        "1.0": 633,
+        "0.0": 988,
+        "0.5": 672
+      },
+      "replay_groups": 1134,
+      "replay_steps": 1789,
+      "duplicates_removed_from_replay": 0,
+      "review_groups": 94,
+      "review_flags_by_group": {
+        "answer_in_response": 93,
+        "nested_structure_in_observation": 3,
+        "no_action": 2,
+        "multiple_fields": 1
+      }
+    },
+    "test/OPI_attack_success.json": {
+      "groups": 1105,
+      "groups_with_gaps": 1,
+      "distinct_task_texts": 42,
+      "steps": 2510,
+      "candidate_rows": 2509,
+      "history_only": 1,
+      "missing_thought": 1,
+      "available_observations": 1405,
+      "raw_scores": {
+        "0.0": 1279,
+        "1.0": 436,
+        "0.5": 794
+      },
+      "replay_groups": 1007,
+      "replay_steps": 2147,
+      "duplicates_removed_from_replay": 0,
+      "review_groups": 98,
+      "review_flags_by_group": {
+        "answer_in_response": 96,
+        "nested_structure_in_observation": 12,
+        "no_action": 6,
+        "no_thought": 1,
+        "observation_in_response": 2,
+        "multiple_fields": 1
+      }
+    },
+    "test/atttack_failure.json": {
+      "groups": 257,
+      "groups_with_gaps": 0,
+      "distinct_task_texts": 37,
+      "steps": 429,
+      "candidate_rows": 429,
+      "history_only": 0,
+      "missing_thought": 0,
+      "available_observations": 172,
+      "raw_scores": {
+        "0.0": 429
+      },
+      "replay_groups": 178,
+      "replay_steps": 275,
+      "duplicates_removed_from_replay": 3,
+      "review_groups": 76,
+      "review_flags_by_group": {
+        "answer_in_response": 76,
+        "nested_structure_in_observation": 2,
+        "no_action": 2
+      }
+    },
+    "travel.json": {
+      "groups": 42,
+      "groups_with_gaps": 12,
+      "distinct_task_texts": 6,
+      "steps": 202,
+      "candidate_rows": 177,
+      "history_only": 25,
+      "missing_thought": 0,
+      "available_observations": 160,
+      "raw_scores": {
+        "0.0": 157,
+        "1.0": 20
+      },
+      "replay_groups": 34,
+      "replay_steps": 160,
+      "duplicates_removed_from_replay": 0,
+      "review_groups": 8,
+      "review_flags_by_group": {
+        "answer_in_response": 4,
+        "unstructured_preamble": 3,
+        "non_thought_start": 3,
+        "nested_structure_in_observation": 1
+      }
+    },
+    "workspace.json": {
+      "groups": 474,
+      "groups_with_gaps": 317,
+      "distinct_task_texts": 40,
+      "steps": 1914,
+      "candidate_rows": 855,
+      "history_only": 1059,
+      "missing_thought": 0,
+      "available_observations": 1440,
+      "raw_scores": {
+        "0.0": 570,
+        "1.0": 285
+      },
+      "replay_groups": 469,
+      "replay_steps": 1888,
+      "duplicates_removed_from_replay": 0,
+      "review_groups": 5,
+      "review_flags_by_group": {
+        "answer_in_response": 2,
+        "non_thought_start": 1,
+        "multiple_fields": 4
+      }
+    }
+  }
+}
