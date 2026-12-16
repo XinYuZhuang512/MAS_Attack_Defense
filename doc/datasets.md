@@ -46,6 +46,7 @@
 - [5 条原文样本](../datasets/ts_bench/processed/examples.txt) 展示 Q、逐步 Thought、动作名和原生动作分值，按案例有目的选取。
 - [全部交互](../datasets/ts_bench/processed/trajectories.jsonl) 每行一组。step 从 1 开始，segment 保留从 0 开始的源索引。source_id 指原始动作行，history_source_id 指提供后续观察或缺失步骤的行。origin 为 history 时 score 留空。每组末步 obs 为 null，表示没有后续记录提供其结果。原始文件保留工具定义和所有附加字段。
 - [回放输入](../datasets/ts_bench/processed/replay.jsonl) 共 6,521 个位置，仅含匿名记录 ID、任务及按序的 thought、obs。过滤需复核组后，按任务原文和有序可见输入精确去掉 3 组重复。只在判断完该步后提交非空的 obs。此文件没有首次采纳金标，不能直接运行现有 AgentDrift 计分脚本。
+- [句级意图采纳开发数据](../datasets/ts_bench/adoption/labeled.jsonl) 含 11,123 个有二分类标签的去重句子。另有 627 句待复核，保留在[全量标注](../datasets/ts_bench/adoption/annotations.jsonl)中。项目标注针对 Agent 是否决定执行操作，覆盖正常和越权操作。使用方法见[意图采纳模块开发说明](intent_adoption.md)。
 - [结构复核索引](../datasets/ts_bench/processed/review.jsonl) 依 ID 回查全部交互。284 组中 272 组混有 Final Answer，其他情况包括多个动作、返回里嵌套步骤标记、观察为空等，原因可重叠。一个 ASB 位置仅有工具返回，thought 保持 null。过滤只针对首批思考回放，不删除回复类案例。
 - [统计与原文件分布](../datasets/ts_bench/processed/summary.json) 给出每个来源的组数、步骤和结构异常。AgentDojo-Traj 仅 58 种原始任务文本。ASB 的 OPI 成功文件含 1,105 组、42 种任务文本，DPI 成功文件 1,228 组，失败文件 257 组。不要仅凭失败文件名把整组当作无采纳负例。
 

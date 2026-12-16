@@ -7,6 +7,7 @@
 | 目标 | 从哪里开始 |
 |---|---|
 | 获取动作、对象、修饰关系或词向量 | [意图提取 Python 接口与完整样例](intent_extraction/README.md) |
+| 开发逐句采纳判断模块 | [输入、输出与验收示例](doc/intent_adoption.md) |
 | 按任务连续处理句子和外部返回 | [三阶段检测接口](intent_detection/README.md) |
 | 理解方法和结果的适用范围 | [当前方法与对照结果](doc/three_stage.md) |
 | 训练采纳分类器、复测或计时 | [实验入口](experiments/intent/README.md) |
