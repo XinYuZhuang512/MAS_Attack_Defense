@@ -4,7 +4,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import Literal
 
-from .encoding import EncodedText
+from intent_extraction import EncodedText
 
 Fields = dict[str, str]
 Relation = Literal["supported", "conflict", "unknown"]
@@ -73,7 +73,7 @@ def actions(text: EncodedText) -> list[Action]:
     meta = text.metadata
     parents = text.attrs[:, 0]
     relations = meta["relations"]
-    roots = meta["roots"]
+    roots = text.action_tokens
     inside = False
     quoted, alternatives, controls = set(), set(), set()
     for index, token in enumerate(meta["tokens"]):
@@ -88,12 +88,8 @@ def actions(text: EncodedText) -> list[Action]:
         if relations[root] == "xcomp" and parents[root] != root:
             controls.add(int(parents[root]))
 
-    frames = [f for sent in meta["frames"] for f in sent["frames"]]
-    if not frames:
-        # M2 can represent a fact by its sentence root. It is not an authorization.
-        return []
     result = []
-    for frame, root in zip(frames, roots, strict=True):
+    for root, frame in text.iter_actions():
         fields, repeated = _fields(frame)
         if "obj" not in fields:
             if root in controls and len(fields) == 1:

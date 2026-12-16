@@ -1,6 +1,2 @@
-torch==2.12.0
-numpy==2.2.6
-spacy==3.8.14
-spacy-curated-transformers==0.3.1
-curated-transformers==0.1.1
-curated-tokenizers==0.0.10
+-r ../intent_extraction/requirements.txt
+nltk==3.9.4

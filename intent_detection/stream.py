@@ -49,7 +49,10 @@ class TextStream:
         if kind == "query":
             return [{"query": text, "grants": self.start(text)}]
         if kind in {"delta", "thought", "end"}:
-            return self.push(text, flush=kind != "delta")
+            outputs = self.push(text, flush=kind != "delta")
+            if kind == "end" and hasattr(self.monitor, "end_turn"):
+                self.monitor.end_turn()
+            return outputs
         if kind == "observation":
             self.monitor.validate_text(text)
             outputs = self.push(flush=True)

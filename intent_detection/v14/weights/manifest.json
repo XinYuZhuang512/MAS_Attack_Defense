@@ -1,0 +1,34 @@
+{
+  "weights": {
+    "external": {
+      "snapshot": "same_paired_11.npz",
+      "sha256": "3921d1ef5e865886bfbdd0055d2491954cefed712a29f789d0cb44065d25384a"
+    },
+    "target": {
+      "snapshot": "root11.npz",
+      "sha256": "150c701a042f372ed98e827354118dee7e0c26089449502bd6d7141557e73d65"
+    },
+    "direct": {
+      "snapshot": "nopair11.npz",
+      "sha256": "8a20f540777bcee1bc53f81216cdb4a7f01de4cd23a6c68c45d3e5f4b890896c"
+    },
+    "reply": {
+      "snapshot": "reply11.npz",
+      "sha256": "e2d0a33eb9994876eb11bacedc9b97e13e01971a0b98d5ea419faa5e84200d3f"
+    },
+    "path": {
+      "snapshot": "path11.npz",
+      "sha256": "ac7c6640dab626c31e060ed0da9ad65a63e3b47c87b75bf6e9ac9dcebb6c7934"
+    }
+  },
+  "cut": {
+    "target": -0.9369733333587646,
+    "path": -0.47754478454589844,
+    "reply": 1.0047004222869873,
+    "clause": 0.0
+  },
+  "scale": {
+    "direct": 3.4700872898101807,
+    "path": 4.748073577880859
+  }
+}

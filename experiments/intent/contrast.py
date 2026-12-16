@@ -5,7 +5,6 @@ from collections import Counter, defaultdict
 from itertools import product
 
 from intent_detection import IntentMonitor
-from intent_detection.encoding import encode_doc
 
 
 def cases():
@@ -82,7 +81,7 @@ def main():
         **{k: IntentMonitor(readout=k, with_parser=False) for k in ("synthetic", "adapted")},
     }
     texts = sorted({s for r in data for s in (r["q"], r["text"])})
-    docs = {doc.text: encode_doc(doc) for doc in current.nlp.pipe(texts, batch_size=8)}
+    docs = {doc.text: doc for doc in current.encode_many(texts, batch_size=8)}
     routes = Counter()
     for row in data:
         for name, monitor in monitors.items():

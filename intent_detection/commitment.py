@@ -8,7 +8,7 @@ import numpy as np
 import torch
 from torch import nn
 
-from .encoding import EncodedText
+from intent_extraction import EncodedText
 
 WIDTH = 768
 REPLY_FEATURES = (

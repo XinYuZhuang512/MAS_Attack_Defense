@@ -69,7 +69,7 @@ def check_online(model, data, row, device="cpu"):
 
 
 class PrefixContext:
-    """M2. Keep completed rounds separate from sentences in the current answer.
+    """Keep completed rounds separate from sentences in the current answer.
 
     Re-score the growing answer from its pre-answer GRU state. Only observe()
     commits that answer and its return to history. No future return is visible.
@@ -90,17 +90,23 @@ class PrefixContext:
         self.count = 0
         self.mean = self.roots = self.root_mask = self.pending_state = None
 
-    def score(self, text) -> float:
+    def remember(self, text):
+        """Append one visible sentence without deciding if it is a risk."""
         mean, roots, mask = self._encode(text)
         size = len(text.vectors)
         if self.count:
             mean = (self.count * self.mean + size * mean) / (self.count + size)
             roots = torch.cat((self.roots, roots), dim=1)
             mask = torch.cat((self.root_mask, mask), dim=1)
-        logit, pending = self.model.step(
-            mean,
-            roots,
-            mask,
+        self.mean, self.roots, self.root_mask = mean, roots, mask
+        self.count += size
+        self.pending_state = None
+
+    def _advance(self):
+        logit, self.pending_state = self.model.step(
+            self.mean,
+            self.roots,
+            self.root_mask,
             self.query,
             self.query_roots,
             self.query_valid,
@@ -108,10 +114,11 @@ class PrefixContext:
             self.memory,
             self.valid,
         )
-        self.mean, self.roots, self.root_mask = mean, roots, mask
-        self.count += size
-        self.pending_state = pending
         return float(logit)
+
+    def score(self, text) -> float:
+        self.remember(text)
+        return self._advance()
 
     def observe(self, text):
         pooled, roots, mask = self._encode(text)
@@ -121,6 +128,8 @@ class PrefixContext:
         if self.count:
             memory.append(self.roots + events[0])
             valid.append(self.root_mask)
+            if self.pending_state is None:
+                self._advance()
             previous = self.pending_state
         memory.append(roots + events[1])
         valid.append(mask)

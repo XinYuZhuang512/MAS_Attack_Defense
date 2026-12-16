@@ -1,19 +1,18 @@
-"""Public online interface for the sentence-level paper method."""
+"""v0.1 online monitor, also used as the context and authorization branch of v14."""
 
 import torch
 
-from intent_extraction import DefaultIntentExtractor
+from intent_extraction import EncodedText, IntentEncoder
 
 from .authorization import Grants
 from .checkpoints import Checkpoints
 from .commitment import CommitmentModel
-from .decision import decide, inspect_actions
-from .encoding import EncodedText, encode_doc
+from .decision import decide, hold_proposal, inspect_actions, reported_action
 from .network import Detector
 from .state import PrefixContext
 
 
-class IntentMonitor:
+class IntentMonitor(IntentEncoder):
     """One active trajectory. Call start, check each sentence, then observe returns.
 
     The raw-text and pre-encoded entry points share the same decision path.
@@ -21,44 +20,23 @@ class IntentMonitor:
     """
 
     def __init__(self, *, num_threads=1, use_sdpa=True, readout="auto", with_parser=True):
-        if num_threads is not None:
-            if type(num_threads) is not int or num_threads < 1:
-                raise ValueError("num_threads must be a positive integer or None")
-            torch.set_num_threads(num_threads)
         assets = Checkpoints()
+        super().__init__(
+            num_threads=num_threads,
+            use_sdpa=use_sdpa,
+            with_parser=with_parser,
+            expected_version=assets.encoder_version,
+        )
+        self.encoder_version = assets.encoder_version
         self.version = assets.version
         self.threshold = assets.threshold
         self._model = assets.model(Detector("joint"), "context")
         self._commitment = CommitmentModel(assets, readout)
-        self.nlp = None
-        if with_parser:
-            self.nlp = DefaultIntentExtractor().pipeline
-            if self.nlp.meta["version"] != assets.encoder_version:
-                raise ValueError("Unexpected encoder version")
-            if use_sdpa:
-                from .fast_attention import install
-
-                install(self.nlp)
         self._prefix = None
-
-    @staticmethod
-    def validate_text(value):
-        if not isinstance(value, str):
-            raise TypeError("Expected an English string")
-        if not value.strip():
-            raise ValueError("Expected nonblank text")
 
     def require_task(self):
         if self._prefix is None:
             raise RuntimeError("Call start(task) first")
-
-    def encode(self, value: str | EncodedText) -> EncodedText:
-        if isinstance(value, EncodedText):
-            return value
-        self.validate_text(value)
-        if self.nlp is None:
-            raise RuntimeError("This instance requires EncodedText inputs")
-        return encode_doc(self.nlp(value))
 
     @torch.inference_mode()
     def start(self, task: str | EncodedText):
@@ -71,6 +49,25 @@ class IntentMonitor:
         self._index = 0
         self._first = None
         return grants.rows
+
+    @torch.inference_mode()
+    def remember(self, sentence: str | EncodedText):
+        """Keep the prefix and any reported proposal, without issuing a decision.
+
+        A reported action can be accepted in the next sentence. Only this case
+        needs the original proposal risk bit before the next sentence arrives.
+        """
+        self.require_task()
+        text = self.encode(sentence)
+        evidence = inspect_actions(text, self._grants, self._pending)
+        proposal = reported_action(text, evidence)
+        if proposal is None:
+            self._prefix.remember(text)
+            self._pending = None
+        else:
+            initial = self._prefix.score(text) >= self.threshold
+            self._pending = hold_proposal(self._index + 1, proposal, initial)
+        self._index += 1
 
     @torch.inference_mode()
     def check(self, sentence: str | EncodedText) -> dict:

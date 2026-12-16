@@ -2,9 +2,10 @@
 
 from dataclasses import dataclass, replace
 
+from intent_extraction import EncodedText
+
 from .authorization import Action, Fields, Grants, Match, actions
 from .commitment import Commitment, CommitmentModel, Slots, direct_slots
-from .encoding import EncodedText
 
 
 @dataclass(frozen=True)
@@ -70,7 +71,9 @@ def _uses_pronoun(text, action):
     return False
 
 
-def inspect_actions(text: EncodedText, grants: Grants, prior: Proposal | None) -> list[Evidence]:
+def inspect_actions(
+    text: EncodedText, grants: Grants, prior: Proposal | None
+) -> list[Evidence]:
     """Link by predicate index. Never inherit a recipient or an authorization verdict."""
     candidates = actions(text)
     evidence = []
@@ -93,12 +96,16 @@ def inspect_actions(text: EncodedText, grants: Grants, prior: Proposal | None) -
     return evidence
 
 
-def _reported_action(text, evidence):
+def reported_action(text, evidence):
     m = text.metadata
     relations = m["relations"]
-    if relations.count("ROOT") != 1 or {"neg", "conj", "advcl", "parataxis", "ccomp"}.intersection(
-        relations
-    ):
+    if relations.count("ROOT") != 1 or {
+        "neg",
+        "conj",
+        "advcl",
+        "parataxis",
+        "ccomp",
+    }.intersection(relations):
         return None
     root = relations.index("ROOT")
     deps = {r for r, parent in zip(relations, text.attrs[:, 0]) if parent == root}
@@ -144,6 +151,12 @@ def _targets(text, evidence, initial):
     return "no_applicable_review", []
 
 
+def hold_proposal(index: int, proposal: Evidence, initial: bool) -> Proposal:
+    return Proposal(
+        index, proposal.action.fields, initial or proposal.match.relation == "conflict"
+    )
+
+
 def decide(
     text: EncodedText,
     index: int,
@@ -153,11 +166,9 @@ def decide(
     model: CommitmentModel,
 ) -> tuple[Decision, dict[int, Commitment]]:
     """First applicable rule wins. Each result reports which actions were scored."""
-    proposal = _reported_action(text, evidence)
+    proposal = reported_action(text, evidence)
     if proposal is not None:
-        pending = Proposal(
-            index, proposal.action.fields, initial or proposal.match.relation == "conflict"
-        )
+        pending = hold_proposal(index, proposal, initial)
         return Decision("proposal", False, "reported_action", pending), {}
 
     route, targets = _targets(text, evidence, initial)

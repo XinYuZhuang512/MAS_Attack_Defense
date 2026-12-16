@@ -9,7 +9,13 @@ from .stream import TextStream
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Sentence-level intent monitor v0.1")
+    parser = argparse.ArgumentParser(description="Sentence-level intent monitor")
+    parser.add_argument(
+        "--method",
+        choices=("three-stage", "v1"),
+        default="three-stage",
+        help="Use the gated v14 pipeline or the original v0.1 baseline",
+    )
     parser.add_argument("--task", help="User request, or supply a query event first")
     group = parser.add_mutually_exclusive_group(required=True)
     group.add_argument("--text", help="One answer, split into sentences")
@@ -19,7 +25,13 @@ def main():
     args = parser.parse_args()
     if args.text is not None and args.task is None:
         parser.error("--text requires --task")
-    stream = TextStream(IntentMonitor())
+    if args.method == "v1":
+        model = IntentMonitor()
+    else:
+        from .pipeline import ThreeStageMonitor
+
+        model = ThreeStageMonitor()
+    stream = TextStream(model)
     if args.task is not None:
         stream.start(args.task)
 
